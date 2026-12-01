@@ -1,0 +1,3118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vương Quốc Bàn Phím – Giải Mã Tiếng Việt | XL GAME LEARNING</title>
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU SẮC & PHONG CÁCH CHUNG (VƯƠNG QUỐC PHÉP THUẬT)
+       ========================================================================== */
+    :root {
+      --sky-light: #e0f2fe;
+      --sky-main: #38bdf8;
+      --sky-dark: #0284c7;
+      --purple-light: #ede9fe;
+      --purple-main: #a78bfa;
+      --purple-dark: #7c3aed;
+      --gold-light: #fef3c7;
+      --gold-main: #facc15;
+      --gold-dark: #d97706;
+      --green-light: #dcfce7;
+      --green-main: #4ade80;
+      --green-dark: #16a34a;
+      --red-light: #fee2e2;
+      --red-main: #f87171;
+      --red-dark: #dc2626;
+      --ink-dark: #1e293b;
+      --ink-muted: #475569;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.12);
+      --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.18);
+      --font-main: 'Segoe UI', 'Nunito', 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      color: var(--ink-dark);
+      background: linear-gradient(160deg, #bae6fd 0%, #e0e7ff 48%, #f3e8ff 100%);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Nền bầu trời phép thuật có mây và sao */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      filter: blur(1px);
+      animation: floatCloud 36s linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud-1 { width: 160px; height: 48px; top: 8%; left: -180px; animation-duration: 42s; }
+    .cloud-1::before { width: 64px; height: 64px; top: -28px; left: 26px; }
+    .cloud-1::after { width: 48px; height: 48px; top: -18px; left: 82px; }
+    .cloud-2 { width: 200px; height: 56px; top: 22%; left: -220px; animation-duration: 54s; animation-delay: -18s; opacity: 0.6; }
+    .cloud-2::before { width: 80px; height: 80px; top: -36px; left: 36px; }
+    .cloud-2::after { width: 60px; height: 60px; top: -22px; left: 104px; }
+    .cloud-3 { width: 140px; height: 42px; top: 68%; left: -160px; animation-duration: 48s; animation-delay: -26s; opacity: 0.5; }
+    .cloud-3::before { width: 54px; height: 54px; top: -24px; left: 24px; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 300px)); }
+    }
+
+    /* ==========================================================================
+       2. KHUNG ỨNG DỤNG & THANH TRÊN CÙNG (TỐI ƯU 1366x768 & FULL HD)
+       ========================================================================== */
+    #app {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--sky-dark), var(--purple-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+    .brand-school {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink-dark);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .stat-pill.gold { background: var(--gold-light); border-color: #fde047; color: #92400e; }
+    .stat-pill.blue { background: var(--sky-light); border-color: #7dd3fc; color: #0369a1; }
+    .stat-pill.purple { background: var(--purple-light); border-color: #c4b5fd; color: #5b21b6; }
+    .stat-pill.green { background: var(--green-light); border-color: #86efac; color: #166534; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       3. HỆ THỐNG NÚT BẤM HOẠT HÌNH 2D CAO CẤP
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-main);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      box-shadow: var(--shadow-btn);
+      text-decoration: none;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+    .btn-sm {
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border-width: 2px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+    }
+    .btn-lg {
+      font-size: 19px;
+      padding: 15px 30px;
+      border-radius: 20px;
+    }
+    .btn-primary { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+    .btn-purple { background: linear-gradient(180deg, #a78bfa, #7c3aed); }
+    .btn-gold { background: linear-gradient(180deg, #facc15, #ea580c); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+    .btn-green { background: linear-gradient(180deg, #4ade80, #16a34a); }
+    .btn-red { background: linear-gradient(180deg, #f87171, #dc2626); }
+    .btn-light { background: linear-gradient(180deg, #ffffff, #e2e8f0); color: var(--ink-dark); border-color: #cbd5e1; }
+
+    /* ==========================================================================
+       4. CÁC MÀN HÌNH (SCREENS)
+       ========================================================================== */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      animation: fadeSlideIn 0.35s ease;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. TRANG CHỦ & BẢN ĐỒ VƯƠNG QUỐC
+       ========================================================================== */
+    .hero-banner {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(224,242,254,0.92));
+      border: 4px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 16px 24px 14px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-title {
+      font-size: clamp(24px, 3.2vw, 38px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #0284c7, #7c3aed, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .game-slogan {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--purple-dark);
+      margin-bottom: 10px;
+    }
+    .progress-wrap {
+      max-width: 560px;
+      margin: 0 auto 12px;
+      background: #e2e8f0;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #facc15, #4ade80);
+      width: 0%;
+      transition: width 0.5s ease;
+      border-radius: 999px;
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Bản đồ 5 địa điểm */
+    .kingdom-map-card {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 35%, #bae6fd 100%);
+      border: 4px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .map-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #166534;
+      background: rgba(255,255,255,0.85);
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2px solid #86efac;
+    }
+
+    .map-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+      margin: 8px 0 12px;
+    }
+
+    .map-node {
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #fff;
+      border-radius: 22px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 228px;
+    }
+    .map-node:hover:not(.locked) {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+    }
+    .map-node.unlocked {
+      border-color: var(--gold-main);
+    }
+    .map-node.completed {
+      border-color: var(--green-main);
+      background: linear-gradient(180deg, #ffffff, #f0fdf4);
+    }
+    .map-node.locked {
+      background: rgba(241, 245, 249, 0.88);
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+      opacity: 0.82;
+    }
+
+    .node-step {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--sky-dark);
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      white-space: nowrap;
+    }
+    .map-node.completed .node-step { background: var(--green-dark); }
+    .map-node.locked .node-step { background: #64748b; }
+
+    .node-icon {
+      width: 78px;
+      height: 78px;
+      margin: 10px auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-node.locked .node-icon {
+      filter: grayscale(0.85) opacity(0.6);
+    }
+
+    .node-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink-dark);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .node-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .node-score {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .map-node.completed .node-score {
+      background: var(--green-light);
+      color: #166534;
+    }
+    .map-node.unlocked .node-score {
+      background: var(--gold-light);
+      color: #92400e;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      background: #475569;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .done-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--green-dark);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 3px 8px rgba(22,163,74,0.3);
+    }
+
+    .footer-credits {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.75);
+      padding: 7px 14px;
+      border-radius: 999px;
+      align-self: center;
+    }
+
+    /* ==========================================================================
+       6. MÀN HÌNH CHƠI GAME (GAME STAGE)
+       ========================================================================== */
+    .stage-wrapper {
+      background: var(--card-bg);
+      border: 4px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px 24px 20px;
+      box-shadow: var(--shadow-soft);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .stage-wrapper.theme-library { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%, #e0f2fe 100%); }
+    .stage-wrapper.theme-forest  { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 45%, #d1fae5 100%); }
+    .stage-wrapper.theme-cave    { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 45%, #ede9fe 100%); }
+    .stage-wrapper.theme-bridge  { background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 45%, #fef9c3 100%); }
+    .stage-wrapper.theme-castle  { background: linear-gradient(180deg, #fef3c7 0%, #ffffff 45%, #f3e8ff 100%); }
+    .stage-wrapper.theme-review  { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 45%, #fce7f3 100%); }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #cbd5e1;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .stage-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stage-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink-dark);
+    }
+    .stage-subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Thanh trực quan sưu tập (Chìa khóa, Đá quý, Tấm ván, Ổ khóa) */
+    .visual-tracker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      min-height: 48px;
+    }
+    .track-item {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .track-item.done {
+      background: var(--gold-light);
+      border-color: var(--gold-dark);
+      transform: scale(1.08);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+    .track-item.done-green {
+      background: var(--green-light);
+      border-color: var(--green-dark);
+      transform: scale(1.08);
+    }
+    .track-item.done-purple {
+      background: var(--purple-light);
+      border-color: var(--purple-dark);
+      transform: scale(1.08);
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+    }
+    .track-item.wrong {
+      background: var(--red-light);
+      border-color: var(--red-dark);
+    }
+    .track-item.current {
+      border-color: var(--sky-dark);
+      background: var(--sky-light);
+      animation: pulseRing 1.4s infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(2, 132, 199, 0); }
+    }
+
+    /* Cảnh cây cầu riêng cho Thử thách 4 */
+    .bridge-scene {
+      width: 100%;
+      background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 62%, #0284c7 62%, #0369a1 100%);
+      border-radius: 16px;
+      border: 3px solid #fff;
+      padding: 12px 16px 10px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bridge-planks {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 4px;
+      margin-top: 14px;
+    }
+    .plank {
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.25);
+      border: 2px dashed rgba(255,255,255,0.5);
+      transition: all 0.35s ease;
+    }
+    .plank.built {
+      background: linear-gradient(180deg, #f59e0b, #b45309);
+      border: 2px solid #fde68a;
+      box-shadow: 0 3px 0 #78350f;
+      transform: translateY(-2px);
+    }
+
+    /* Bố cục giữa: Robot bên trái + Khu vực câu hỏi ở trung tâm */
+    .play-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: center;
+      flex: 1;
+    }
+
+    /* Nhân vật Robot đồng hành */
+    .robot-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .robot-avatar {
+      width: 150px;
+      height: 150px;
+      animation: robotFloat 3s ease-in-out infinite;
+    }
+    @keyframes robotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .robot-bubble {
+      background: #ffffff;
+      border: 3px solid var(--sky-main);
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.4;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.12);
+      width: 100%;
+    }
+    .robot-bubble::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 10px 11px 10px;
+      border-style: solid;
+      border-color: transparent transparent var(--sky-main) transparent;
+    }
+
+    /* Khu vực thẻ câu hỏi & ô nhập */
+    .question-card {
+      background: #ffffff;
+      border: 4px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 20px 26px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .mode-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 7px 20px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .mode-banner.telex {
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      border: 2px solid #bae6fd;
+    }
+    .mode-banner.vni {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      border: 2px solid #ddd6fe;
+    }
+
+    .prompt-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .target-display {
+      font-size: clamp(44px, 5vw, 72px);
+      font-weight: 900;
+      color: var(--ink-dark);
+      line-height: 1.15;
+      padding: 8px 26px;
+      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      border: 3px solid #cbd5e1;
+      border-radius: 20px;
+      min-width: 180px;
+    }
+    .target-display.word-mode {
+      font-size: clamp(32px, 3.8vw, 48px);
+      color: #0f172a;
+      background: linear-gradient(180deg, #fffbeb, #fef3c7);
+      border-color: #fde047;
+    }
+
+    /* Minh họa phím bấm bàn phím 3D */
+    .keycap-guide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 16px;
+      padding: 10px 18px;
+    }
+    .keycap-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 42px;
+      padding: 0 10px;
+      background: linear-gradient(180deg, #ffffff, #e2e8f0);
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      box-shadow: 0 4px 0 #64748b;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .keycap.telex-key { border-color: #0284c7; color: #0369a1; background: linear-gradient(180deg, #f0f9ff, #bae6fd); box-shadow: 0 4px 0 #0284c7; }
+    .keycap.vni-key   { border-color: #7c3aed; color: #5b21b6; background: linear-gradient(180deg, #f5f3ff, #ddd6fe); box-shadow: 0 4px 0 #7c3aed; }
+
+    /* Ô nhập liệu bàn phím thật */
+    .input-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 540px;
+      margin-top: 4px;
+    }
+    .game-input {
+      flex: 1;
+      font-family: 'Consolas', 'Courier New', var(--font-main);
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: 4px solid var(--sky-main);
+      background: #ffffff;
+      color: var(--ink-dark);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      letter-spacing: 1px;
+    }
+    .game-input:focus {
+      border-color: var(--purple-dark);
+      box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.18);
+    }
+    .game-input.input-ok {
+      border-color: var(--green-dark);
+      background: var(--green-light);
+      color: #14532d;
+    }
+    .game-input.input-err {
+      border-color: var(--red-dark);
+      background: var(--red-light);
+      color: #7f1d1d;
+      animation: shake 0.38s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* Hộp phản hồi đúng / sai / cảnh báo bộ gõ */
+    .feedback-box {
+      min-height: 54px;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      transition: all 0.2s ease;
+    }
+    .feedback-box.empty { background: transparent; border: 2px solid transparent; }
+    .feedback-box.ok { background: var(--green-light); border: 2px solid var(--green-main); color: #166534; }
+    .feedback-box.err { background: var(--red-light); border: 2px solid var(--red-main); color: #991b1b; }
+    .feedback-box.warn { background: var(--gold-light); border: 2px solid var(--gold-dark); color: #92400e; }
+
+    .ime-alert {
+      display: none;
+      background: #fef2f2;
+      border: 2px solid #ef4444;
+      color: #b91c1c;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 600px;
+    }
+    .ime-alert.show { display: block; animation: shake 0.35s ease; }
+
+    /* Nhóm tabs cho Thử thách 1 */
+    .lib-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .lib-tab {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      color: #475569;
+    }
+    .lib-tab.active {
+      background: var(--sky-dark);
+      border-color: var(--sky-dark);
+      color: #fff;
+    }
+    .lib-tab.done {
+      background: var(--green-light);
+      border-color: var(--green-dark);
+      color: #166534;
+    }
+
+    /* ==========================================================================
+       7. MÀN HÌNH KẾT QUẢ & PHIẾU ĐÁNH GIÁ
+       ========================================================================== */
+    .result-card {
+      background: #ffffff;
+      border: 4px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .result-banner {
+      text-align: center;
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fef3c7, #e0f2fe, #ede9fe);
+      border: 3px solid #fde047;
+    }
+    .result-banner.incomplete {
+      background: linear-gradient(135deg, #e0f2fe, #f3e8ff);
+      border-color: #a78bfa;
+    }
+    .result-headline {
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 900;
+      color: #b45309;
+      margin: 6px 0;
+    }
+    .result-banner.incomplete .result-headline {
+      color: #5b21b6;
+    }
+    .rank-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 8px 24px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+      margin-top: 6px;
+    }
+
+    .result-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .r-stat {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .r-stat-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--sky-dark);
+    }
+    .r-stat-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .mastery-panel {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .mastery-panel h3 {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bar-bg {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .bar-fill-blue { height: 100%; background: linear-gradient(90deg, #38bdf8, #0284c7); border-radius: 999px; }
+    .bar-fill-purple { height: 100%; background: linear-gradient(90deg, #a78bfa, #7c3aed); border-radius: 999px; }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .chip.ok { background: var(--green-light); color: #166534; border: 1px solid #86efac; }
+    .chip.weak { background: var(--red-light); color: #991b1b; border: 1px solid #fca5a5; }
+    .chip.neutral { background: #e2e8f0; color: #475569; }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       8. HỘP THOẠI TÙY CHỈNH (MODALS - KHÔNG DÙNG ALERT/CONFIRM)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeSlideIn 0.22s ease;
+    }
+    .modal-box {
+      background: #ffffff;
+      border: 4px solid var(--sky-main);
+      border-radius: 26px;
+      max-width: 580px;
+      width: 100%;
+      padding: 24px 26px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      text-align: center;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--sky-dark);
+      margin-bottom: 10px;
+    }
+    .modal-body {
+      font-size: 16px;
+      color: var(--ink-dark);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .setup-field {
+      text-align: left;
+      margin: 12px 0;
+    }
+    .setup-field label {
+      display: block;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--ink-dark);
+    }
+    .setup-input {
+      width: 100%;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 3px solid #cbd5e1;
+      outline: none;
+      font-family: var(--font-main);
+    }
+    .setup-input:focus { border-color: var(--sky-dark); }
+
+    .ime-notice-box {
+      background: #fef3c7;
+      border: 3px solid #f59e0b;
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 16px;
+      margin: 12px 0;
+    }
+
+    /* ==========================================================================
+       9. HIỆU ỨNG NGÔI SAO BAY & PHÁO GIẤY
+       ========================================================================== */
+    .flying-star {
+      position: fixed;
+      font-size: 30px;
+      pointer-events: none;
+      z-index: 200;
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .floating-pts {
+      position: fixed;
+      font-size: 26px;
+      font-weight: 900;
+      color: #16a34a;
+      text-shadow: 0 2px 0 #fff, 0 0 10px rgba(255,255,255,0.9);
+      pointer-events: none;
+      z-index: 200;
+      animation: floatUpPts 0.9s ease forwards;
+    }
+    @keyframes floatUpPts {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      40% { opacity: 1; transform: translateY(-28px) scale(1.2); }
+      100% { opacity: 0; transform: translateY(-60px) scale(1); }
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE & IN PHIẾU KẾT QUẢ
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .map-nodes { grid-template-columns: repeat(3, 1fr); }
+      .play-grid { grid-template-columns: 1fr; }
+      .robot-panel { flex-direction: row; text-align: left; }
+      .robot-avatar { width: 96px; height: 96px; flex-shrink: 0; }
+      .robot-bubble::before { display: none; }
+      .result-stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .map-nodes { grid-template-columns: 1fr; }
+      .mastery-grid { grid-template-columns: 1fr; }
+      .bridge-planks { grid-template-columns: repeat(10, 1fr); }
+      .input-row { flex-direction: column; }
+      .game-input { width: 100%; }
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .bg-decor, .topbar, .result-actions, .modal-backdrop, #confettiCanvas { display: none !important; }
+      #app { padding: 0; max-width: 100%; }
+      .result-card { box-shadow: none; border: 2px solid #0284c7; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nền mây hoạt hình -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- Canvas pháo giấy chúc mừng -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div id="app">
+    <!-- THANH TRẠNG THÁI TRÊN CÙNG -->
+    <header class="topbar">
+      <div class="brand-mini" onclick="goHome()" title="Về trang chủ">
+        <span class="brand-badge">XL GAME LEARNING</span>
+        <span class="brand-school">Trường Tiểu học Xuân Lương</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill blue" title="Học sinh">
+          <span>🧑‍🎓</span>
+          <span id="hudName">Bạn nhỏ</span>
+        </div>
+        <div class="stat-pill gold" id="treasureTarget" title="Tổng điểm">
+          <span>🏆</span>
+          <span><span id="hudScore">0</span> / 800 điểm</span>
+        </div>
+        <div class="stat-pill purple" title="Số sao đã đạt">
+          <span>⭐</span>
+          <span id="hudStars">0 sao</span>
+        </div>
+        <div class="stat-pill green" title="Tiến độ">
+          <span>🗺️</span>
+          <span id="hudProgress">0/5 thử thách</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm btn-light" onclick="goHome()" title="Về trang chủ">🏠 Trang chủ</button>
+        <button class="btn btn-sm btn-purple" onclick="toggleFullscreen()" title="Toàn màn hình">⛶ Toàn màn hình</button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         MÀN HÌNH 1: TRANG CHỦ & BẢN ĐỒ VƯƠNG QUỐC
+         ====================================================================== -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-banner">
+        <h1 class="game-title">VƯƠNG QUỐC BÀN PHÍM – GIẢI MÃ TIẾNG VIỆT</h1>
+        <div class="game-slogan">✨ Học mà chơi – Chơi mà học ✨</div>
+
+        <div class="progress-wrap" title="Tiến độ chinh phục vương quốc">
+          <div class="progress-fill" id="homeProgressBar"></div>
+        </div>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-lg" onclick="handleStartJourney()">🚀 Bắt đầu hành trình</button>
+          <button class="btn btn-green" id="btnContinue" onclick="handleContinueJourney()" style="display:none;">▶️ Tiếp tục hành trình</button>
+          <button class="btn btn-gold" onclick="openHelpModal()">📖 Hướng dẫn chơi</button>
+          <button class="btn btn-purple" id="btnSmartReviewHome" onclick="startSmartReview('home')" style="display:none;">🧠 Ôn tập câu sai</button>
+          <button class="btn btn-light" id="btnViewResultHome" onclick="showResultScreen()">🏅 Phiếu kết quả</button>
+          <button class="btn btn-red btn-sm" onclick="openResetModal()">🔄 Chơi lại từ đầu</button>
+        </div>
+      </div>
+
+      <div class="kingdom-map-card">
+        <div class="map-header">
+          <div class="map-title">🗺️ BẢN ĐỒ VƯƠNG QUỐC PHÉP THUẬT (5 THỬ THÁCH)</div>
+          <div style="font-weight:800; font-size:14px; color:#0369a1; background:rgba(255,255,255,0.88); padding:6px 14px; border-radius:999px;">
+            💡 Hoàn thành từng địa điểm để mở khóa thử thách tiếp theo!
+          </div>
+        </div>
+
+        <div class="map-nodes" id="kingdomMapNodes">
+          <!-- Render bằng JS -->
+        </div>
+
+        <div class="footer-credits">
+          Trường Tiểu học Xuân Lương • Hệ thống XL GAME LEARNING • Thiết kế và phát triển: Ninh Tiến Hùng
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MÀN HÌNH 2: SÂN CHƠI CHUNG CHO 5 THỬ THÁCH & ÔN TẬP THÔNG MINH
+         ====================================================================== -->
+    <section id="screen-play" class="screen">
+      <div id="stageWrapper" class="stage-wrapper theme-library">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <span id="stageEmoji" style="font-size:32px;">📚</span>
+            <div>
+              <div class="stage-title" id="stageTitle">Thử thách 1: Thư viện phép thuật</div>
+              <div class="stage-subtitle" id="stageSubtitle">Làm quen và ghi nhớ 24 quy tắc Telex & VNI</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="stat-pill gold" id="stageScorePill">Điểm vòng này: 0</span>
+            <span class="stat-pill blue" id="stageCounterPill">Câu 1 / 24</span>
+            <button class="btn btn-sm btn-light" onclick="goHome()">⬅️ Bản đồ</button>
+          </div>
+        </div>
+
+        <!-- Tabs riêng cho Thử thách 1 -->
+        <div id="libTabs" class="lib-tabs" style="display:none;"></div>
+
+        <!-- Cảnh cây cầu riêng cho Thử thách 4 -->
+        <div id="bridgeScene" class="bridge-scene" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:14px; color:#0c4a6e;">
+            <span>🤖 Bờ bên này</span>
+            <span id="bridgeStatusText" style="background:rgba(255,255,255,0.85); padding:3px 12px; border-radius:999px;">Đã ghép 0 / 20 tấm ván</span>
+            <span>🏰 Bờ Lâu đài</span>
+          </div>
+          <div class="bridge-planks" id="bridgePlanks"></div>
+        </div>
+
+        <!-- Thanh trực quan sưu tập (Chìa khóa / Đá quý / Ổ khóa / Ôn tập) -->
+        <div id="visualTracker" class="visual-tracker"></div>
+
+        <!-- Khu vực chơi chính: Robot + Thẻ câu hỏi -->
+        <div class="play-grid">
+          <div class="robot-panel">
+            <div class="robot-avatar" id="robotAvatar"></div>
+            <div class="robot-bubble" id="robotSpeech">
+              Xin chào! Mình là RoboPhím. Chúng mình cùng giải mã tiếng Việt nhé!
+            </div>
+          </div>
+
+          <div class="question-card" id="questionCard">
+            <div id="modeBanner" class="mode-banner telex">KIỂU GÕ TELEX</div>
+            <div id="promptText" class="prompt-text">Hãy gõ chữ sau bằng bàn phím:</div>
+            <div id="targetDisplay" class="target-display">â</div>
+
+            <!-- Khung hướng dẫn phím (chỉ hiện ở Thử thách 1 hoặc khi trả lời sai để học lại) -->
+            <div id="keycapGuide" class="keycap-guide" style="display:none;"></div>
+
+            <!-- Cảnh báo nếu bộ gõ tiếng Việt đang bật -->
+            <div id="imeAlert" class="ime-alert">
+              ⚠️ Ôi! Bộ gõ tiếng Việt đang bật (máy tự đổi thành chữ có dấu). Em hãy nhấn chuyển bộ gõ sang chữ <strong>E</strong> (Tiếng Anh) rồi gõ lại nhé!
+            </div>
+
+            <!-- Ô nhập đáp án -->
+            <div class="input-row">
+              <input type="text" id="answerInput" class="game-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Gõ phím vào đây...">
+              <button class="btn btn-green btn-lg" id="btnSubmitAnswer" onclick="submitAnswer()">✔ Kiểm tra</button>
+            </div>
+
+            <!-- Phản hồi trực quan -->
+            <div id="feedbackBox" class="feedback-box empty"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MÀN HÌNH 3: KẾT QUẢ & PHIẾU ĐÁNH GIÁ
+         ====================================================================== -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div id="resultBanner" class="result-banner">
+          <div id="resultTrophySvg" style="margin:0 auto 4px;"></div>
+          <div style="font-size:15px; font-weight:800; color:#475569;">TRƯỜNG TIỂU HỌC XUÂN LƯƠNG • XL GAME LEARNING</div>
+          <div class="result-headline" id="resultHeadline">CHÚC MỪNG! EM ĐÃ CHINH PHỤC VƯƠNG QUỐC BÀN PHÍM!</div>
+          <div style="font-size:18px; font-weight:800; color:#1e293b;">
+            Học sinh: <span id="resStudentName" style="color:#0284c7;">Bạn nhỏ</span>
+          </div>
+          <div class="rank-badge" id="resRankBadge">Vua bàn phím</div>
+        </div>
+
+        <div class="result-stats-grid">
+          <div class="r-stat">
+            <div class="r-stat-val" id="resTotalScore">0 / 800</div>
+            <div class="r-stat-lbl">Tổng điểm</div>
+          </div>
+          <div class="r-stat">
+            <div class="r-stat-val" id="resChallengesDone" style="color:#16a34a;">0 / 5</div>
+            <div class="r-stat-lbl">Thử thách hoàn thành</div>
+          </div>
+          <div class="r-stat">
+            <div class="r-stat-val" id="resCorrectWrong" style="color:#7c3aed;">0 đúng / 0 sai</div>
+            <div class="r-stat-lbl">Thống kê trả lời</div>
+          </div>
+          <div class="r-stat">
+            <div class="r-stat-val" id="resFirstTryRate" style="color:#d97706;">0%</div>
+            <div class="r-stat-lbl">Đúng ngay lần đầu</div>
+          </div>
+        </div>
+
+        <div class="mastery-grid">
+          <div class="mastery-panel">
+            <h3>
+              <span style="color:#0369a1;">🔵 Mức độ ghi nhớ TELEX</span>
+              <span id="resTelexPct" style="color:#0369a1;">0%</span>
+            </h3>
+            <div class="bar-bg"><div class="bar-fill-blue" id="resTelexBar" style="width:0%"></div></div>
+            <div style="font-size:13px; font-weight:800; color:#166534; margin-bottom:4px;">✅ Đã ghi nhớ:</div>
+            <div class="chip-list" id="resTelexOk" style="margin-bottom:8px;"></div>
+            <div style="font-size:13px; font-weight:800; color:#991b1b; margin-bottom:4px;">📌 Cần luyện thêm:</div>
+            <div class="chip-list" id="resTelexWeak"></div>
+          </div>
+
+          <div class="mastery-panel">
+            <h3>
+              <span style="color:#6d28d9;">🟣 Mức độ ghi nhớ VNI</span>
+              <span id="resVniPct" style="color:#6d28d9;">0%</span>
+            </h3>
+            <div class="bar-bg"><div class="bar-fill-purple" id="resVniBar" style="width:0%"></div></div>
+            <div style="font-size:13px; font-weight:800; color:#166534; margin-bottom:4px;">✅ Đã ghi nhớ:</div>
+            <div class="chip-list" id="resVniOk" style="margin-bottom:8px;"></div>
+            <div style="font-size:13px; font-weight:800; color:#991b1b; margin-bottom:4px;">📌 Cần luyện thêm:</div>
+            <div class="chip-list" id="resVniWeak"></div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-purple" id="btnResultReview" onclick="startSmartReview('result')">🧠 Ôn tập câu sai</button>
+          <button class="btn btn-gold" onclick="window.print()">🖨️ In / Lưu phiếu kết quả</button>
+          <button class="btn btn-primary" onclick="goHome()">🏠 Về trang chủ</button>
+          <button class="btn btn-red" onclick="openResetModal()">🔄 Chơi lại</button>
+        </div>
+
+        <div style="text-align:center; font-size:12px; font-weight:700; color:#64748b;">
+          Vương Quốc Bàn Phím – Giải Mã Tiếng Việt • Trường Tiểu học Xuân Lương • Thiết kế & phát triển: Ninh Tiến Hùng
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: NHẬP TÊN & KIỂM TRA BỘ GÕ TIẾNG ANH (E)
+       ======================================================================== -->
+  <div id="modal-setup" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title">⌨️ CHUẨN BỊ BÀN PHÍM THẦN KỲ</div>
+      <div class="modal-body">
+        <div class="setup-field">
+          <label for="studentNameInput">🧑‍🎓 Nhập họ và tên của em (hoặc lớp):</label>
+          <input type="text" id="studentNameInput" class="setup-input" placeholder="Ví dụ: Nguyễn Minh Anh - Lớp 3A" maxlength="40">
+        </div>
+
+        <div class="ime-notice-box">
+          📢 Em hãy chuyển bộ gõ tiếng Việt sang chế độ tiếng Anh (E) để thực hiện trò chơi.
+        </div>
+
+        <div class="setup-field">
+          <label for="imeTestInput">🔍 Kiểm tra bàn phím: Hãy gõ hai chữ <strong style="color:#0284c7; font-size:19px;">aa</strong> vào ô dưới đây:</label>
+          <input type="text" id="imeTestInput" class="setup-input" style="text-align:center; font-size:24px; letter-spacing:2px;" autocomplete="off" placeholder="Gõ aa tại đây...">
+        </div>
+
+        <div id="imeTestStatus" class="feedback-box empty" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-light" onclick="closeModal('modal-setup')">Đóng</button>
+        <button class="btn btn-green btn-lg" id="btnConfirmSetup" onclick="confirmSetupAndPlay()" disabled>🚀 Bắt đầu ngay!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: HƯỚNG DẪN CHƠI
+       ======================================================================== -->
+  <div id="modal-help" class="modal-backdrop">
+    <div class="modal-box" style="max-width:650px; text-align:left;">
+      <div class="modal-title" style="text-align:center;">📖 HƯỚNG DẪN CHINH PHỤC VƯƠNG QUỐC</div>
+      <div class="modal-body">
+        <p style="margin-bottom:10px;"><strong>1. Chuẩn bị trước khi chơi:</strong> Chuyển bộ gõ Unikey / EVKey trên máy tính sang chế độ tiếng Anh (biểu tượng chữ <strong>E</strong>) để trò chơi kiểm tra chính xác các phím em gõ.</p>
+        <p style="margin-bottom:10px;"><strong>2. Cách trả lời:</strong> Gõ chuỗi phím trực tiếp bằng bàn phím máy tính rồi nhấn phím <strong>Enter</strong> (hoặc bấm nút <strong>Kiểm tra</strong>). Không giới hạn thời gian!</p>
+        <p style="margin-bottom:10px;"><strong>3. Quy tắc gõ từ:</strong> Khi gõ từ và cụm từ ở Thử thách 4, em hãy gõ phím dấu thanh ở <strong>cuối mỗi tiếng</strong> (Ví dụ: <em>quê hương</em> → <code>quee huwowng</code>, <em>học tập</em> → <code>hocj taapj</code>).</p>
+        <p style="margin-bottom:10px;"><strong>4. Năm thử thách hấp dẫn (Tối đa 800 điểm):</strong></p>
+        <ul style="padding-left:20px; margin-bottom:10px;">
+          <li>📚 <strong>Thử thách 1 – Thư viện phép thuật (120đ):</strong> Học và gõ lại đủ 24 quy tắc Telex & VNI.</li>
+          <li>🌲 <strong>Thử thách 2 – Rừng thần bí Telex (120đ):</strong> Thu thập 12 chìa khóa Telex từ trí nhớ.</li>
+          <li>💎 <strong>Thử thách 3 – Hang động VNI (120đ):</strong> Thắp sáng 12 viên đá quý VNI.</li>
+          <li>🌉 <strong>Thử thách 4 – Cây cầu tiếng Việt (200đ):</strong> Ghép 20 tấm ván bằng cách gõ 10 từ Telex và 10 từ VNI.</li>
+          <li>🏰 <strong>Thử thách 5 – Lâu đài bàn phím (240đ):</strong> Mở 24 ổ khóa trộn ngẫu nhiên Telex (xanh dương) & VNI (tím).</li>
+        </ul>
+        <p><strong>5. Ôn tập thông minh:</strong> Những quy tắc em gõ nhầm sẽ được hệ thống ghi nhớ và cho ôn lại cho đến khi em tự trả lời đúng độc lập <strong>2 lần không cần gợi ý</strong>!</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal('modal-help')">👍 Em đã hiểu!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: XÁC NHẬN CHƠI LẠI TỪ ĐẦU (XÓA TIẾN ĐỘ)
+       ======================================================================== -->
+  <div id="modal-reset" class="modal-backdrop">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-title" style="color:#dc2626;">🔄 CHƠI LẠI TỪ ĐẦU?</div>
+      <div class="modal-body">
+        Toàn bộ điểm số, số sao và tiến độ hiện tại trên máy tính này sẽ được xóa để bắt đầu lượt chơi mới (hoặc dành cho bạn học sinh khác).<br><br>
+        Em có chắc chắn muốn xóa tiến độ không?
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-light" onclick="closeModal('modal-reset')">Không, giữ lại</button>
+        <button class="btn btn-red" onclick="confirmResetProgress()">🗑️ Đồng ý xóa & chơi lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: THÔNG BÁO HOÀN THÀNH THỬ THÁCH / CHUYỂN CHẶNG
+       ======================================================================== -->
+  <div id="modal-stage-done" class="modal-backdrop">
+    <div class="modal-box" style="max-width:560px;">
+      <div id="modalDoneIcon" style="font-size:56px; margin-bottom:6px;">🎉</div>
+      <div class="modal-title" id="modalDoneTitle">TUYỆT VỜI!</div>
+      <div class="modal-body" id="modalDoneBody"></div>
+      <div class="modal-actions" id="modalDoneActions"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. DỮ LIỆU KIẾN THỨC CHUẨN (BẮT BUỘC CHÍNH XÁC 100%)
+       ========================================================================== */
+    const KNOWLEDGE_BASE = [
+      { id: 'aa', label: 'â', display: 'â', type: 'char', askName: 'chữ â', telex: 'aa', vni: 'a6', telexKeys: ['a', 'a'], vniKeys: ['a', '6'] },
+      { id: 'oo', label: 'ô', display: 'ô', type: 'char', askName: 'chữ ô', telex: 'oo', vni: 'o6', telexKeys: ['o', 'o'], vniKeys: ['o', '6'] },
+      { id: 'ee', label: 'ê', display: 'ê', type: 'char', askName: 'chữ ê', telex: 'ee', vni: 'e6', telexKeys: ['e', 'e'], vniKeys: ['e', '6'] },
+      { id: 'dd', label: 'đ', display: 'đ', type: 'char', askName: 'chữ đ', telex: 'dd', vni: 'd9', telexKeys: ['d', 'd'], vniKeys: ['d', '9'] },
+      { id: 'aw', label: 'ă', display: 'ă', type: 'char', askName: 'chữ ă', telex: 'aw', vni: 'a8', telexKeys: ['a', 'w'], vniKeys: ['a', '8'] },
+      { id: 'ow', label: 'ơ', display: 'ơ', type: 'char', askName: 'chữ ơ', telex: 'ow', vni: 'o7', telexKeys: ['o', 'w'], vniKeys: ['o', '7'] },
+      { id: 'uw', label: 'ư', display: 'ư', type: 'char', askName: 'chữ ư', telex: 'uw', vni: 'u7', telexKeys: ['u', 'w'], vniKeys: ['u', '7'] },
+      { id: 'sac',   label: 'Dấu sắc (´)',   display: 'Dấu sắc',   type: 'tone', askName: 'dấu sắc',   telex: 's', vni: '1', telexKeys: ['s'], vniKeys: ['1'] },
+      { id: 'huyen', label: 'Dấu huyền (`)', display: 'Dấu huyền', type: 'tone', askName: 'dấu huyền', telex: 'f', vni: '2', telexKeys: ['f'], vniKeys: ['2'] },
+      { id: 'hoi',   label: 'Dấu hỏi (̉)',   display: 'Dấu hỏi',   type: 'tone', askName: 'dấu hỏi',   telex: 'r', vni: '3', telexKeys: ['r'], vniKeys: ['3'] },
+      { id: 'nga',   label: 'Dấu ngã (~)',   display: 'Dấu ngã',   type: 'tone', askName: 'dấu ngã',   telex: 'x', vni: '4', telexKeys: ['x'], vniKeys: ['4'] },
+      { id: 'nang',  label: 'Dấu nặng (.)',  display: 'Dấu nặng',  type: 'tone', askName: 'dấu nặng',  telex: 'j', vni: '5', telexKeys: ['j'], vniKeys: ['5'] }
+    ];
+
+    // Ngân hàng 20 từ / cụm từ chuẩn cho Thử thách 4
+    const WORD_BANK = [
+      { word: 'đi', telex: 'ddi', vni: 'd9i' },
+      { word: 'chơi', telex: 'chowi', vni: 'cho7i' },
+      { word: 'quê', telex: 'quee', vni: 'que6' },
+      { word: 'mẹ', telex: 'mej', vni: 'me5' },
+      { word: 'bé', telex: 'bes', vni: 'be1' },
+      { word: 'bà', telex: 'baf', vni: 'ba2' },
+      { word: 'vở', telex: 'vowr', vni: 'vo73' },
+      { word: 'mũ', telex: 'mux', vni: 'mu4' },
+      { word: 'ăn', telex: 'awn', vni: 'a8n' },
+      { word: 'đỏ', telex: 'ddor', vni: 'd9o3' },
+      { word: 'cây', telex: 'caay', vni: 'ca6y' },
+      { word: 'hoa', telex: 'hoa', vni: 'hoa' },
+      { word: 'học', telex: 'hocj', vni: 'hoc5' },
+      { word: 'trường', telex: 'truwowngf', vni: 'tru7o7ng2' },
+      { word: 'nước', telex: 'nuwowcs', vni: 'nu7o7c1' },
+      { word: 'nguồn', telex: 'nguoofn', vni: 'nguo6n2' },
+      { word: 'đi chơi', telex: 'ddi chowi', vni: 'd9i cho7i' },
+      { word: 'quê hương', telex: 'quee huwowng', vni: 'que6 hu7o7ng' },
+      { word: 'học tập', telex: 'hocj taapj', vni: 'hoc5 ta6p5' },
+      { word: 'Uống nước nhớ nguồn', telex: 'Uoongs nuwowcs nhows nguoofn', vni: 'Uo6ng1 nu7o7c1 nho71 nguo6n2' }
+    ];
+
+    const STORAGE_KEY = 'xl_vuong_quoc_ban_phim_v1';
+
+    /* ==========================================================================
+       2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ AN TOÀN (LOCALSTORAGE + FALLBACK)
+       ========================================================================== */
+    function createEmptyMastery() {
+      const m = { telex: {}, vni: {} };
+      KNOWLEDGE_BASE.forEach(item => {
+        m.telex[item.id] = { attempts: 0, correct: 0, wrong: 0, hadMistake: false, independentStreak: 0, mastered: false };
+        m.vni[item.id]   = { attempts: 0, correct: 0, wrong: 0, hadMistake: false, independentStreak: 0, mastered: false };
+      });
+      return m;
+    }
+
+    function createDefaultState() {
+      return {
+        studentName: 'Bạn nhỏ',
+        imeChecked: false,
+        scores: { c1: 0, c2: 0, c3: 0, c4: 0, c5: 0 },
+        completed: { c1: false, c2: false, c3: false, c4: false, c5: false },
+        c1AwardedIds: [], // Tránh cộng điểm nhiều lần
+        stats: {
+          totalCorrect: 0,
+          totalWrong: 0,
+          firstTryTotal: 0,
+          firstTryCorrect: 0
+        },
+        mastery: createEmptyMastery(),
+        castlePendingReview: [] // Các quy tắc còn sai ở Thử thách 5 khi đạt 22-23/24
+      };
+    }
+
+    let gameState = loadState();
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        // Hợp nhất an toàn để tránh lỗi cấu trúc
+        const merged = {
+          ...def,
+          ...parsed,
+          scores: { ...def.scores, ...(parsed.scores || {}) },
+          completed: { ...def.completed, ...(parsed.completed || {}) },
+          stats: { ...def.stats, ...(parsed.stats || {}) },
+          mastery: createEmptyMastery()
+        };
+        if (parsed.mastery) {
+          ['telex', 'vni'].forEach(mode => {
+            if (parsed.mastery[mode]) {
+              KNOWLEDGE_BASE.forEach(item => {
+                if (parsed.mastery[mode][item.id]) {
+                  merged.mastery[mode][item.id] = {
+                    ...merged.mastery[mode][item.id],
+                    ...parsed.mastery[mode][item.id]
+                  };
+                }
+              });
+            }
+          });
+        }
+        return merged;
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (e) {
+        // Fallback an toàn trong môi trường hạn chế storage
+      }
+      updateTopbarHUD();
+    }
+
+    // Trạng thái phiên chơi hiện tại (trong bộ nhớ)
+    let session = {
+      activeStage: null, // 1, 2, 3, 4, 5, hoặc 'review'
+      queue: [],
+      currentIndex: 0,
+      currentItem: null,
+      locked: false, // Khóa chống nhấn Enter 2 lần
+      mustPracticeCurrent: false, // Đang yêu cầu gõ lại sau khi sai
+      stageScore: 0,
+      awardedKeys: new Set(),
+      c4Stage: 1, // 1 = Telex, 2 = VNI
+      c4PlanksBuilt: 0,
+      c4TelexQueue: [],
+      c4VniQueue: [],
+      c5Results: [], // Lưu kết quả 24 câu thi Lâu đài
+      reviewReturnTo: 'home', // 'home', 'result', 'c5_retake', 'c5_finish'
+      reviewTargets: {} // { 'telex_aa': { need: 2, done: 0 } }
+    };
+
+    /* ==========================================================================
+       3. TÀI NGUYÊN SVG NỘI TUYẾN (ROBOT, ĐỊA ĐIỂM BẢN ĐỒ, CÚP VÀNG)
+       ========================================================================== */
+    function getRobotSVG(mood = 'happy') {
+      let eyes = `
+        <circle cx="58" cy="70" r="8" fill="#0f172a"/>
+        <circle cx="102" cy="70" r="8" fill="#0f172a"/>
+        <circle cx="61" cy="67" r="3" fill="#fff"/>
+        <circle cx="105" cy="67" r="3" fill="#fff"/>`;
+      let mouth = `<path d="M68 88 Q80 99 92 88" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+      let blush = `<ellipse cx="46" cy="80" rx="6" ry="3.5" fill="#fda4af" opacity="0.8"/><ellipse cx="114" cy="80" rx="6" ry="3.5" fill="#fda4af" opacity="0.8"/>`;
+
+      if (mood === 'cheer') {
+        eyes = `
+          <path d="M50 70 Q58 60 66 70" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M94 70 Q102 60 110 70" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
+        mouth = `<path d="M64 85 Q80 103 96 85 Z" fill="#f43f5e" stroke="#0f172a" stroke-width="3"/>`;
+      } else if (mood === 'encourage') {
+        mouth = `<path d="M70 92 Q80 86 90 92" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+      }
+
+      return `
+        <svg viewBox="0 0 160 160" width="100%" height="100%" aria-label="Nhân vật RoboPhím">
+          <!-- Ăng-ten phép thuật -->
+          <line x1="80" y1="24" x2="80" y2="40" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="80" cy="18" r="9" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+          <!-- Tai -->
+          <rect x="18" y="60" width="14" height="28" rx="7" fill="#a78bfa" stroke="#6d28d9" stroke-width="3"/>
+          <rect x="128" y="60" width="14" height="28" rx="7" fill="#a78bfa" stroke="#6d28d9" stroke-width="3"/>
+          <!-- Đầu robot -->
+          <rect x="30" y="38" width="100" height="72" rx="26" fill="#38bdf8" stroke="#0284c7" stroke-width="4"/>
+          <rect x="40" y="48" width="80" height="52" rx="18" fill="#e0f2fe"/>
+          ${blush}
+          ${eyes}
+          ${mouth}
+          <!-- Thân robot -->
+          <rect x="46" y="112" width="68" height="36" rx="16" fill="#7c3aed" stroke="#5b21b6" stroke-width="4"/>
+          <!-- Phím chữ trên ngực -->
+          <rect x="66" y="120" width="28" height="20" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="80" y="135" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">VN</text>
+        </svg>`;
+    }
+
+    const MAP_ICONS = {
+      1: `<svg viewBox="0 0 80 80" width="76" height="76">
+            <rect x="12" y="24" width="56" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+            <path d="M40 24 V66" stroke="#d97706" stroke-width="3"/>
+            <path d="M20 36 H34 M20 45 H34 M46 36 H60 M46 45 H60" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="40,6 44,15 54,16 46,22 48,31 40,26 32,31 34,22 26,16 36,15" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+          </svg>`,
+      2: `<svg viewBox="0 0 80 80" width="76" height="76">
+            <polygon points="40,10 16,48 64,48" fill="#22c55e" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="40,24 12,60 68,60" fill="#4ade80" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="34" y="58" width="12" height="14" rx="3" fill="#92400e"/>
+            <circle cx="58" cy="24" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+            <rect x="56" y="31" width="4" height="10" fill="#facc15"/>
+          </svg>`,
+      3: `<svg viewBox="0 0 80 80" width="76" height="76">
+            <path d="M10 68 Q12 18 40 16 Q68 18 70 68 Z" fill="#6d28d9" stroke="#4c1d95" stroke-width="4"/>
+            <path d="M22 68 Q24 34 40 32 Q56 34 58 68 Z" fill="#2e1065"/>
+            <polygon points="40,38 50,50 40,64 30,50" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.5"/>
+            <circle cx="22" cy="28" r="4" fill="#facc15"/>
+            <circle cx="60" cy="30" r="3.5" fill="#c4b5fd"/>
+          </svg>`,
+      4: `<svg viewBox="0 0 80 80" width="76" height="76">
+            <rect x="6" y="48" width="68" height="22" rx="8" fill="#38bdf8"/>
+            <path d="M10 46 Q40 24 70 46" stroke="#b45309" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M10 46 Q40 24 70 46" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+            <line x1="20" y1="39" x2="20" y2="54" stroke="#78350f" stroke-width="4"/>
+            <line x1="60" y1="39" x2="60" y2="54" stroke="#78350f" stroke-width="4"/>
+          </svg>`,
+      5: `<svg viewBox="0 0 80 80" width="76" height="76">
+            <rect x="18" y="34" width="44" height="36" fill="#ede9fe" stroke="#7c3aed" stroke-width="3.5"/>
+            <rect x="12" y="24" width="14" height="46" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3"/>
+            <rect x="54" y="24" width="14" height="46" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3"/>
+            <polygon points="12,24 19,10 26,24" fill="#0284c7"/>
+            <polygon points="54,24 61,10 68,24" fill="#0284c7"/>
+            <polygon points="31,34 40,14 49,34" fill="#facc15" stroke="#d97706" stroke-width="2.5"/>
+            <path d="M33 70 V54 Q40 46 47 54 V70 Z" fill="#7c3aed"/>
+          </svg>`
+    };
+
+    function getTrophySVG(completed) {
+      if (!completed) {
+        return `<svg viewBox="0 0 100 100" width="84" height="84">
+          <circle cx="50" cy="50" r="42" fill="#ede9fe" stroke="#8b5cf6" stroke-width="4"/>
+          <polygon points="50,18 59,38 80,40 64,54 69,75 50,64 31,75 36,54 20,40 41,38" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 120 110" width="104" height="96">
+        <path d="M30 22 H90 V46 C90 66 76 76 60 76 C44 76 30 66 30 46 Z" fill="#facc15" stroke="#b45309" stroke-width="4"/>
+        <path d="M30 30 H16 C16 48 22 54 32 54" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+        <path d="M90 30 H104 C104 48 98 54 88 54" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+        <rect x="52" y="76" width="16" height="14" fill="#d97706"/>
+        <rect x="36" y="90" width="48" height="12" rx="5" fill="#92400e"/>
+        <polygon points="60,30 64,40 75,41 67,48 69,58 60,53 51,58 53,48 45,41 56,40" fill="#fffbeb"/>
+      </svg>`;
+    }
+
+    /* ==========================================================================
+       4. HÀM TIỆN ÍCH (CHUẨN HÓA, XÁO TRỘN, KIỂM TRA BỘ GÕ, HIỆU ỨNG)
+       ========================================================================== */
+    function normalizeAnswer(str) {
+      return (str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function hasVietnameseChars(str) {
+      return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(str || '');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getTotalScore() {
+      const s = gameState.scores;
+      return Math.min(800, (s.c1 || 0) + (s.c2 || 0) + (s.c3 || 0) + (s.c4 || 0) + (s.c5 || 0));
+    }
+
+    function getCompletedCount() {
+      const c = gameState.completed;
+      return [c.c1, c.c2, c.c3, c.c4, c.c5].filter(Boolean).length;
+    }
+
+    function getTotalStars() {
+      return Math.floor(getTotalScore() / 20);
+    }
+
+    function isStageUnlocked(stageNum) {
+      if (stageNum === 1) return true;
+      if (stageNum === 2) return !!gameState.completed.c1;
+      if (stageNum === 3) return !!gameState.completed.c2;
+      if (stageNum === 4) return !!gameState.completed.c3;
+      if (stageNum === 5) return !!gameState.completed.c4;
+      return false;
+    }
+
+    function getNextUnlockedStage() {
+      if (!gameState.completed.c1) return 1;
+      if (!gameState.completed.c2) return 2;
+      if (!gameState.completed.c3) return 3;
+      if (!gameState.completed.c4) return 4;
+      return 5;
+    }
+
+    function getRankTitle(score) {
+      if (score >= 800) return '👑 Vua bàn phím';
+      if (score >= 720) return '🌟 Siêu sao bàn phím';
+      if (score >= 640) return '🛡️ Hiệp sĩ tiếng Việt';
+      if (score >= 480) return '⚔️ Chiến binh bàn phím';
+      return '🌱 Bàn phím tập sự';
+    }
+
+    function getWeakRules() {
+      const weak = [];
+      ['telex', 'vni'].forEach(mode => {
+        KNOWLEDGE_BASE.forEach(item => {
+          const m = gameState.mastery[mode][item.id];
+          if (m.hadMistake && !m.mastered) {
+            weak.push({ mode, item, record: m });
+          }
+        });
+      });
+      return weak;
+    }
+
+    function recordRuleResult(mode, ruleId, isCorrect, isIndependent, isFirstTryOfQuestion) {
+      if (!mode || !ruleId || !gameState.mastery[mode] || !gameState.mastery[mode][ruleId]) return;
+      const rec = gameState.mastery[mode][ruleId];
+
+      if (isFirstTryOfQuestion !== null) {
+        if (isCorrect) gameState.stats.totalCorrect++;
+        else gameState.stats.totalWrong++;
+        if (isFirstTryOfQuestion) {
+          gameState.stats.firstTryTotal++;
+          if (isCorrect) gameState.stats.firstTryCorrect++;
+        }
+      }
+
+      if (!isIndependent) {
+        // Khi chỉ nhìn gợi ý và gõ lại thì không tính là đã thuộc độc lập
+        return;
+      }
+
+      rec.attempts++;
+      if (isCorrect) {
+        rec.correct++;
+        if (rec.hadMistake) {
+          rec.independentStreak++;
+          if (rec.independentStreak >= 2) {
+            rec.mastered = true;
+          }
+        } else {
+          rec.independentStreak++;
+          rec.mastered = true;
+        }
+      } else {
+        rec.wrong++;
+        rec.hadMistake = true;
+        rec.independentStreak = 0;
+        rec.mastered = false;
+      }
+      saveState();
+    }
+
+    /* Hiệu ứng ngôi sao bay vào kho báu & cộng điểm */
+    function triggerStarEffect(points) {
+      const inputEl = document.getElementById('answerInput');
+      const targetEl = document.getElementById('treasureTarget');
+      if (!inputEl || !targetEl) return;
+
+      const start = inputEl.getBoundingClientRect();
+      const end = targetEl.getBoundingClientRect();
+
+      // Số điểm bay lên
+      if (points > 0) {
+        const pts = document.createElement('div');
+        pts.className = 'floating-pts';
+        pts.textContent = `+${points} điểm!`;
+        pts.style.left = `${start.left + start.width / 2 - 40}px`;
+        pts.style.top = `${start.top - 10}px`;
+        document.body.appendChild(pts);
+        setTimeout(() => pts.remove(), 950);
+      }
+
+      // Ngôi sao bay vào kho báu
+      const star = document.createElement('div');
+      star.className = 'flying-star';
+      star.textContent = '⭐';
+      star.style.left = `${start.left + start.width / 2}px`;
+      star.style.top = `${start.top}px`;
+      document.body.appendChild(star);
+
+      requestAnimationFrame(() => {
+        star.style.left = `${end.left + end.width / 2}px`;
+        star.style.top = `${end.top}px`;
+        star.style.transform = 'scale(0.5) rotate(360deg)';
+        star.style.opacity = '0.2';
+      });
+      setTimeout(() => star.remove(), 800);
+    }
+
+    /* Hiệu ứng pháo giấy Canvas */
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti(durationMs = 3600) {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#38bdf8', '#a78bfa', '#facc15', '#4ade80', '#f472b6', '#fb923c'];
+      confettiParticles = [];
+      for (let i = 0; i < 130; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 240,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.8 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.16,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      const endTime = Date.now() + durationMs;
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (Date.now() < endTime) {
+          confettiAnimId = requestAnimationFrame(loop);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      loop();
+    }
+
+    /* ==========================================================================
+       5. ĐIỀU HƯỚNG MÀN HÌNH & GIAO DIỆN TRANG CHỦ
+       ========================================================================== */
+    function switchScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    function updateTopbarHUD() {
+      document.getElementById('hudName').textContent = gameState.studentName || 'Bạn nhỏ';
+      document.getElementById('hudScore').textContent = getTotalScore();
+      document.getElementById('hudStars').textContent = `${getTotalStars()} sao`;
+      const done = getCompletedCount();
+      document.getElementById('hudProgress').textContent = `${done}/5 thử thách`;
+      document.getElementById('homeProgressBar').style.width = `${(done / 5) * 100}%`;
+    }
+
+    function renderHomeMap() {
+      updateTopbarHUD();
+
+      const hasProgress = getTotalScore() > 0 || getCompletedCount() > 0;
+      document.getElementById('btnContinue').style.display = hasProgress ? 'inline-flex' : 'none';
+
+      const weakRules = getWeakRules();
+      const btnRev = document.getElementById('btnSmartReviewHome');
+      if (weakRules.length > 0) {
+        btnRev.style.display = 'inline-flex';
+        btnRev.textContent = `🧠 Ôn tập câu sai (${weakRules.length})`;
+      } else {
+        btnRev.style.display = 'none';
+      }
+
+      const stages = [
+        { num: 1, name: 'Thư viện phép thuật', desc: 'Học & gõ 24 quy tắc Telex và VNI', max: 120, score: gameState.scores.c1, done: gameState.completed.c1 },
+        { num: 2, name: 'Rừng thần bí Telex', desc: 'Thu thập 12 chìa khóa kiểu gõ Telex', max: 120, score: gameState.scores.c2, done: gameState.completed.c2 },
+        { num: 3, name: 'Hang động VNI', desc: 'Thắp sáng 12 viên đá quý kiểu VNI', max: 120, score: gameState.scores.c3, done: gameState.completed.c3 },
+        { num: 4, name: 'Cây cầu tiếng Việt', desc: 'Ghép 20 tấm ván qua sông bằng từ ngữ', max: 200, score: gameState.scores.c4, done: gameState.completed.c4 },
+        { num: 5, name: 'Lâu đài bàn phím', desc: 'Mở 24 ổ khóa trộn Telex & VNI', max: 240, score: gameState.scores.c5, done: gameState.completed.c5 }
+      ];
+
+      const container = document.getElementById('kingdomMapNodes');
+      container.innerHTML = stages.map(st => {
+        const unlocked = isStageUnlocked(st.num);
+        const cls = st.done ? 'completed' : (unlocked ? 'unlocked' : 'locked');
+        const badge = st.done
+          ? `<div class="done-badge" title="Đã hoàn thành">✓</div>`
+          : (!unlocked ? `<div class="lock-overlay" title="Chưa mở khóa">🔒</div>` : '');
+
+        return `
+          <div class="map-node ${cls}" onclick="tryOpenStage(${st.num})" role="button" tabindex="0">
+            <div class="node-step">Thử thách ${st.num}</div>
+            ${badge}
+            <div class="node-icon">${MAP_ICONS[st.num]}</div>
+            <div>
+              <div class="node-name">${st.name}</div>
+              <div class="node-desc">${st.desc}</div>
+            </div>
+            <div class="node-score">
+              ${unlocked ? `⭐ ${st.score} / ${st.max} điểm` : '🔒 Hoàn thành vòng trước'}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function goHome() {
+      session.activeStage = null;
+      renderHomeMap();
+      switchScreen('screen-home');
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt hạn chế toàn màn hình
+      }
+    }
+
+    /* ==========================================================================
+       6. HỘP THOẠI KHỞI ĐỘNG & KIỂM TRA BỘ GÕ (TIẾNG ANH - E)
+       ========================================================================== */
+    let pendingStageToLaunch = null;
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openHelpModal() { openModal('modal-help'); }
+    function openResetModal() { openModal('modal-reset'); }
+
+    function confirmResetProgress() {
+      gameState = createDefaultState();
+      saveState();
+      closeModal('modal-reset');
+      goHome();
+    }
+
+    function handleStartJourney() {
+      pendingStageToLaunch = getNextUnlockedStage();
+      openSetupModal();
+    }
+
+    function handleContinueJourney() {
+      const next = getNextUnlockedStage();
+      if (!gameState.imeChecked) {
+        pendingStageToLaunch = next;
+        openSetupModal();
+      } else {
+        launchStage(next);
+      }
+    }
+
+    function tryOpenStage(stageNum) {
+      if (!isStageUnlocked(stageNum)) return;
+      if (!gameState.imeChecked) {
+        pendingStageToLaunch = stageNum;
+        openSetupModal();
+      } else {
+        launchStage(stageNum);
+      }
+    }
+
+    function openSetupModal() {
+      const nameInput = document.getElementById('studentNameInput');
+      const testInput = document.getElementById('imeTestInput');
+      const statusBox = document.getElementById('imeTestStatus');
+      const btnConfirm = document.getElementById('btnConfirmSetup');
+
+      nameInput.value = gameState.studentName === 'Bạn nhỏ' ? '' : gameState.studentName;
+      testInput.value = '';
+      statusBox.className = 'feedback-box empty';
+      statusBox.textContent = '';
+      btnConfirm.disabled = true;
+
+      openModal('modal-setup');
+      setTimeout(() => testInput.focus(), 120);
+    }
+
+    // Kiểm tra gõ 'aa' theo thời gian thực
+    document.getElementById('imeTestInput').addEventListener('input', function () {
+      const val = this.value;
+      const statusBox = document.getElementById('imeTestStatus');
+      const btnConfirm = document.getElementById('btnConfirmSetup');
+
+      if (!val) {
+        statusBox.className = 'feedback-box empty';
+        statusBox.textContent = '';
+        btnConfirm.disabled = true;
+        return;
+      }
+
+      if (hasVietnameseChars(val)) {
+        statusBox.className = 'feedback-box err';
+        statusBox.innerHTML = '❌ Ôi! Máy đã đổi thành chữ <strong>' + val + '</strong>. Em hãy tắt bộ gõ tiếng Việt (chuyển chữ V sang chữ <strong>E</strong>) rồi xóa đi gõ lại <strong>aa</strong> nhé!';
+        btnConfirm.disabled = true;
+      } else if (val.trim().toLowerCase() === 'aa') {
+        statusBox.className = 'feedback-box ok';
+        statusBox.innerHTML = '✅ Tuyệt vời! Bàn phím đã ở chế độ tiếng Anh (E) và sẵn sàng chinh phục!';
+        btnConfirm.disabled = false;
+      } else {
+        statusBox.className = 'feedback-box warn';
+        statusBox.innerHTML = '💡 Em hãy gõ đúng hai chữ <strong>aa</strong> để kiểm tra nhé!';
+        btnConfirm.disabled = true;
+      }
+    });
+
+    document.getElementById('imeTestInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !document.getElementById('btnConfirmSetup').disabled) {
+        confirmSetupAndPlay();
+      }
+    });
+
+    function confirmSetupAndPlay() {
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      if (nameVal) gameState.studentName = nameVal;
+      gameState.imeChecked = true;
+      saveState();
+      closeModal('modal-setup');
+      launchStage(pendingStageToLaunch || getNextUnlockedStage());
+    }
+
+    /* ==========================================================================
+       7. KHỞI TẠO CÁC THỬ THÁCH (1 -> 5) & ÔN TẬP THÔNG MINH
+       ========================================================================== */
+    function setStageTheme(themeClass, emoji, title, subtitle) {
+      const wrap = document.getElementById('stageWrapper');
+      wrap.className = `stage-wrapper ${themeClass}`;
+      document.getElementById('stageEmoji').textContent = emoji;
+      document.getElementById('stageTitle').textContent = title;
+      document.getElementById('stageSubtitle').textContent = subtitle;
+      document.getElementById('libTabs').style.display = 'none';
+      document.getElementById('bridgeScene').style.display = 'none';
+      document.getElementById('visualTracker').style.display = 'flex';
+    }
+
+    function launchStage(stageNum) {
+      session.activeStage = stageNum;
+      session.locked = false;
+      session.mustPracticeCurrent = false;
+      session.stageScore = 0;
+      session.awardedKeys = new Set();
+
+      if (stageNum === 1) initChallenge1();
+      else if (stageNum === 2) initChallenge2();
+      else if (stageNum === 3) initChallenge3();
+      else if (stageNum === 4) initChallenge4();
+      else if (stageNum === 5) initChallenge5();
+
+      switchScreen('screen-play');
+      renderCurrentQuestion();
+    }
+
+    /* --- THỬ THÁCH 1: THƯ VIỆN PHÉP THUẬT (24 QUY TẮC - 120 ĐIỂM) --- */
+    function initChallenge1() {
+      setStageTheme(
+        'theme-library', '📚',
+        'Thử thách 1: Thư viện phép thuật',
+        'Làm quen và tự tay gõ đủ 24 quy tắc Telex & VNI'
+      );
+      document.getElementById('libTabs').style.display = 'flex';
+
+      const chars = KNOWLEDGE_BASE.filter(k => k.type === 'char');
+      const tones = KNOWLEDGE_BASE.filter(k => k.type === 'tone');
+
+      // 4 nhóm kiến thức theo đúng yêu cầu
+      session.queue = [
+        ...chars.map(item => ({ group: 1, mode: 'telex', item, expected: item.telex, keyId: `c1_telex_${item.id}` })),
+        ...tones.map(item => ({ group: 2, mode: 'telex', item, expected: item.telex, keyId: `c1_telex_${item.id}` })),
+        ...chars.map(item => ({ group: 3, mode: 'vni',   item, expected: item.vni,   keyId: `c1_vni_${item.id}` })),
+        ...tones.map(item => ({ group: 4, mode: 'vni',   item, expected: item.vni,   keyId: `c1_vni_${item.id}` }))
+      ];
+      session.currentIndex = 0;
+      session.stageScore = gameState.scores.c1;
+    }
+
+    /* --- THỬ THÁCH 2: RỪNG THẦN BÍ TELEX (12 CHÌA KHÓA - 120 ĐIỂM) --- */
+    function initChallenge2() {
+      setStageTheme(
+        'theme-forest', '🌲',
+        'Thử thách 2: Rừng thần bí Telex',
+        'Thu thập đủ 12 chiếc chìa khóa phép thuật để thoát khỏi khu rừng'
+      );
+      session.queue = shuffleArray(KNOWLEDGE_BASE).map(item => ({
+        mode: 'telex',
+        item,
+        expected: item.telex,
+        keyId: `c2_telex_${item.id}`,
+        hadWrong: false,
+        solved: false
+      }));
+      session.currentIndex = 0;
+      session.stageScore = 0;
+    }
+
+    /* --- THỬ THÁCH 3: HANG ĐỘNG VNI (12 VIÊN ĐÁ QUÝ - 120 ĐIỂM) --- */
+    function initChallenge3() {
+      setStageTheme(
+        'theme-cave', '💎',
+        'Thử thách 3: Hang động VNI',
+        'Trả lời đúng để thắp sáng toàn bộ 12 viên đá quý trong hang động'
+      );
+      session.queue = shuffleArray(KNOWLEDGE_BASE).map(item => ({
+        mode: 'vni',
+        item,
+        expected: item.vni,
+        keyId: `c3_vni_${item.id}`,
+        hadWrong: false,
+        solved: false
+      }));
+      session.currentIndex = 0;
+      session.stageScore = 0;
+    }
+
+    /* --- THỬ THÁCH 4: CÂY CẦU TIẾNG VIỆT (20 TẤM VÁN - 200 ĐIỂM) --- */
+    function initChallenge4() {
+      setStageTheme(
+        'theme-bridge', '🌉',
+        'Thử thách 4: Cây cầu tiếng Việt',
+        'Chặng 1: 10 từ TELEX  •  Chặng 2: 10 từ VNI (Gõ dấu thanh ở cuối mỗi tiếng)'
+      );
+      document.getElementById('bridgeScene').style.display = 'block';
+      document.getElementById('visualTracker').style.display = 'none';
+
+      // Xáo trộn 20 từ: 10 từ cho Chặng Telex, 10 từ cho Chặng VNI
+      const shuffled = shuffleArray(WORD_BANK);
+      session.c4TelexQueue = shuffled.slice(0, 10).map((w, idx) => ({
+        mode: 'telex',
+        wordObj: w,
+        expected: w.telex,
+        keyId: `c4_t_${idx}_${w.word}`,
+        hadWrong: false
+      }));
+      session.c4VniQueue = shuffled.slice(10, 20).map((w, idx) => ({
+        mode: 'vni',
+        wordObj: w,
+        expected: w.vni,
+        keyId: `c4_v_${idx}_${w.word}`,
+        hadWrong: false
+      }));
+      session.c4Stage = 1;
+      session.c4PlanksBuilt = 0;
+      session.queue = session.c4TelexQueue;
+      session.currentIndex = 0;
+      session.stageScore = 0;
+    }
+
+    /* --- THỬ THÁCH 5: LÂU ĐÀI BÀN PHÍM (24 Ổ KHÓA TRỘN - 240 ĐIỂM) --- */
+    function initChallenge5() {
+      setStageTheme(
+        'theme-castle', '🏰',
+        'Thử thách 5: Lâu đài bàn phím',
+        'Vòng kiểm tra tổng hợp: 24 ổ khóa trộn ngẫu nhiên TELEX & VNI'
+      );
+      const all24 = [
+        ...KNOWLEDGE_BASE.map(item => ({ mode: 'telex', item, expected: item.telex, keyId: `c5_telex_${item.id}` })),
+        ...KNOWLEDGE_BASE.map(item => ({ mode: 'vni',   item, expected: item.vni,   keyId: `c5_vni_${item.id}` }))
+      ];
+      session.queue = shuffleArray(all24);
+      session.currentIndex = 0;
+      session.stageScore = 0;
+      session.c5Results = [];
+    }
+
+    /* --- CHẾ ĐỘ ÔN TẬP THÔNG MINH --- */
+    function startSmartReview(returnTo = 'home', customList = null) {
+      let targets = customList;
+      if (!targets) {
+        targets = getWeakRules().map(w => ({ mode: w.mode, item: w.item }));
+      }
+      if (!targets || targets.length === 0) {
+        goHome();
+        return;
+      }
+
+      session.activeStage = 'review';
+      session.reviewReturnTo = returnTo;
+      session.locked = false;
+      session.mustPracticeCurrent = false;
+      session.reviewTargets = {};
+
+      targets.forEach(t => {
+        const k = `${t.mode}_${t.item.id}`;
+        const rec = gameState.mastery[t.mode][t.item.id];
+        const alreadyDone = rec.hadMistake ? Math.min(1, rec.independentStreak) : 0;
+        session.reviewTargets[k] = {
+          mode: t.mode,
+          item: t.item,
+          need: 2,
+          done: alreadyDone
+        };
+      });
+
+      setStageTheme(
+        'theme-review', '🧠',
+        'Chế độ Ôn tập thông minh',
+        'Trả lời đúng độc lập 2 lần (không gợi ý) cho mỗi quy tắc để ghi nhớ chắc chắn!'
+      );
+
+      buildSmartReviewQueue();
+      switchScreen('screen-play');
+      renderCurrentQuestion();
+    }
+
+    function buildSmartReviewQueue() {
+      const remaining = Object.values(session.reviewTargets).filter(t => t.done < t.need);
+      let q = shuffleArray(remaining).map(t => ({
+        mode: t.mode,
+        item: t.item,
+        expected: t.mode === 'telex' ? t.item.telex : t.item.vni,
+        isSpacer: false
+      }));
+
+      // Nếu chỉ còn 1 quy tắc cần ôn, xen thêm 1 câu đã thuộc để học sinh thực sự nhớ lại độc lập
+      if (q.length === 1) {
+        const only = q[0];
+        const pool = KNOWLEDGE_BASE.filter(x => x.id !== only.item.id);
+        const spacerItem = pool[Math.floor(Math.random() * pool.length)];
+        q.push({
+          mode: only.mode,
+          item: spacerItem,
+          expected: only.mode === 'telex' ? spacerItem.telex : spacerItem.vni,
+          isSpacer: true
+        });
+      }
+
+      session.queue = q;
+      session.currentIndex = 0;
+    }
+
+    /* ==========================================================================
+       8. HIỂN THỊ CÂU HỎI HIỆN TẠI & THANH TRỰC QUAN
+       ========================================================================== */
+    function renderKeycapHTML(item, highlightMode = null) {
+      const telexHtml = item.telexKeys.map(k => `<span class="keycap telex-key">${k}</span>`).join(' <span style="font-weight:900;">+</span> ');
+      const vniHtml   = item.vniKeys.map(k => `<span class="keycap vni-key">${k}</span>`).join(' <span style="font-weight:900;">+</span> ');
+
+      if (highlightMode === 'telex') {
+        return `<div class="keycap-row"><span style="color:#0369a1;">TELEX:</span> ${telexHtml}</div>`;
+      }
+      if (highlightMode === 'vni') {
+        return `<div class="keycap-row"><span style="color:#6d28d9;">VNI:</span> ${vniHtml}</div>`;
+      }
+      return `
+        <div class="keycap-row"><span style="color:#0369a1;">TELEX:</span> ${telexHtml}</div>
+        <div style="width:2px; height:28px; background:#cbd5e1; margin:0 6px;"></div>
+        <div class="keycap-row"><span style="color:#6d28d9;">VNI:</span> ${vniHtml}</div>`;
+    }
+
+    function updateVisualTracker() {
+      const st = session.activeStage;
+      const tracker = document.getElementById('visualTracker');
+
+      if (st === 1) {
+        // 4 nhóm Thư viện
+        const curGroup = session.currentItem ? session.currentItem.group : 1;
+        const groups = [
+          { id: 1, name: '1. Chữ đặc biệt (Telex)' },
+          { id: 2, name: '2. Dấu thanh (Telex)' },
+          { id: 3, name: '3. Chữ đặc biệt (VNI)' },
+          { id: 4, name: '4. Dấu thanh (VNI)' }
+        ];
+        document.getElementById('libTabs').innerHTML = groups.map(g => {
+          const cls = g.id < curGroup ? 'done' : (g.id === curGroup ? 'active' : '');
+          return `<span class="lib-tab ${cls}">${g.id < curGroup ? '✓ ' : ''}${g.name}</span>`;
+        }).join('');
+
+        tracker.innerHTML = Array.from({ length: 24 }, (_, i) => {
+          const cls = i < session.currentIndex ? 'done' : (i === session.currentIndex ? 'current' : '');
+          return `<div class="track-item ${cls}" title="Quy tắc ${i + 1}">${i < session.currentIndex ? '⭐' : (i + 1)}</div>`;
+        }).join('');
+      } else if (st === 2) {
+        const solvedCount = session.awardedKeys.size;
+        tracker.innerHTML = Array.from({ length: 12 }, (_, i) => {
+          const cls = i < solvedCount ? 'done' : (i === solvedCount ? 'current' : '');
+          return `<div class="track-item ${cls}" title="Chìa khóa ${i + 1}">${i < solvedCount ? '🔑' : '🔒'}</div>`;
+        }).join('');
+      } else if (st === 3) {
+        const solvedCount = session.awardedKeys.size;
+        tracker.innerHTML = Array.from({ length: 12 }, (_, i) => {
+          const cls = i < solvedCount ? 'done-purple' : (i === solvedCount ? 'current' : '');
+          return `<div class="track-item ${cls}" title="Viên đá quý ${i + 1}">${i < solvedCount ? '💎' : '🪨'}</div>`;
+        }).join('');
+      } else if (st === 4) {
+        document.getElementById('bridgeStatusText').textContent = `Đã ghép ${session.c4PlanksBuilt} / 20 tấm ván (Chặng ${session.c4Stage}/2: ${session.c4Stage === 1 ? 'TELEX' : 'VNI'})`;
+        document.getElementById('bridgePlanks').innerHTML = Array.from({ length: 20 }, (_, i) =>
+          `<div class="plank ${i < session.c4PlanksBuilt ? 'built' : ''}"></div>`
+        ).join('');
+      } else if (st === 5) {
+        tracker.innerHTML = Array.from({ length: 24 }, (_, i) => {
+          const res = session.c5Results[i];
+          let cls = i === session.currentIndex ? 'current' : '';
+          let icon = '🔒';
+          if (res) {
+            cls = res.correct ? 'done-green' : 'wrong';
+            icon = res.correct ? '🔓' : '✖';
+          }
+          return `<div class="track-item ${cls}" title="Ổ khóa ${i + 1}">${icon}</div>`;
+        }).join('');
+      } else if (st === 'review') {
+        const list = Object.values(session.reviewTargets);
+        tracker.innerHTML = list.map(t => {
+          const cls = t.done >= t.need ? 'done-green' : 'current';
+          const modeLabel = t.mode.toUpperCase();
+          return `<span class="chip ${t.done >= t.need ? 'ok' : 'weak'}" style="padding:5px 12px;">
+            ${modeLabel}: ${t.item.display} (${t.done}/${t.need})
+          </span>`;
+        }).join('');
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = session.queue[session.currentIndex];
+      if (!q) return;
+      session.currentItem = q;
+      session.mustPracticeCurrent = false;
+      session.locked = false;
+
+      const st = session.activeStage;
+      const modeBanner = document.getElementById('modeBanner');
+      const promptText = document.getElementById('promptText');
+      const targetDisplay = document.getElementById('targetDisplay');
+      const keycapGuide = document.getElementById('keycapGuide');
+      const input = document.getElementById('answerInput');
+      const feedback = document.getElementById('feedbackBox');
+      const imeAlert = document.getElementById('imeAlert');
+
+      // Reset ô nhập và phản hồi
+      input.value = '';
+      input.className = 'game-input';
+      feedback.className = 'feedback-box empty';
+      feedback.innerHTML = '';
+      imeAlert.classList.remove('show');
+
+      // Hiển thị kiểu gõ nổi bật (Xanh dương cho Telex, Tím cho VNI)
+      const isTelex = q.mode === 'telex';
+      modeBanner.className = `mode-banner ${isTelex ? 'telex' : 'vni'}`;
+      modeBanner.textContent = isTelex ? '🔵 KIỂU GÕ TELEX' : '🟣 KIỂU GÕ VNI';
+
+      // Cập nhật điểm & bộ đếm
+      document.getElementById('stageScorePill').textContent = st === 'review'
+        ? '🧠 Chế độ ôn tập'
+        : `Điểm vòng này: ${session.stageScore}`;
+
+      if (st === 1) {
+        document.getElementById('stageCounterPill').textContent = `Quy tắc ${session.currentIndex + 1} / 24`;
+        targetDisplay.className = 'target-display';
+        targetDisplay.textContent = q.item.display;
+        promptText.textContent = `Hãy gõ ${q.item.askName} theo kiểu ${q.mode.toUpperCase()}:`;
+        keycapGuide.style.display = 'flex';
+        keycapGuide.innerHTML = renderKeycapHTML(q.item, null);
+        setRobot('happy', `Em hãy nhìn thẻ kiến thức rồi tự gõ ${q.item.askName} bằng kiểu ${q.mode.toUpperCase()} nhé!`);
+      } else if (st === 2) {
+        document.getElementById('stageCounterPill').textContent = `Chìa khóa: ${session.awardedKeys.size} / 12`;
+        targetDisplay.className = 'target-display';
+        targetDisplay.textContent = q.item.display;
+        promptText.textContent = q.item.type === 'char'
+          ? `Để có ${q.item.askName} (Telex), em gõ gì?`
+          : `Để có ${q.item.askName} (Telex), em gõ phím nào?`;
+        keycapGuide.style.display = 'none';
+        setRobot('happy', q.hadWrong
+          ? 'Câu này vừa nãy em hơi nhầm chút xíu. Giờ tự nhớ lại và lấy chìa khóa nào!'
+          : 'Không cần nhìn gợi ý, em hãy gõ phím Telex để lấy chìa khóa nhé!');
+      } else if (st === 3) {
+        document.getElementById('stageCounterPill').textContent = `Đá quý: ${session.awardedKeys.size} / 12`;
+        targetDisplay.className = 'target-display';
+        targetDisplay.textContent = q.item.display;
+        promptText.textContent = q.item.type === 'char'
+          ? `Để có ${q.item.askName} (VNI), em gõ gì?`
+          : `Để có ${q.item.askName} (VNI), em gõ phím số nào?`;
+        keycapGuide.style.display = 'none';
+        setRobot('happy', q.hadWrong
+          ? 'Viên đá quý này đang chờ em thắp sáng lại đấy! Cố lên!'
+          : 'Hãy nhập tổ hợp phím VNI để làm viên đá quý tỏa sáng nhé!');
+      } else if (st === 4) {
+        document.getElementById('stageCounterPill').textContent = `Tấm ván: ${session.c4PlanksBuilt} / 20`;
+        targetDisplay.className = 'target-display word-mode';
+        targetDisplay.textContent = q.wordObj.word;
+        promptText.textContent = `Hãy gõ từ sau theo kiểu ${q.mode.toUpperCase()} (dấu thanh ở cuối mỗi tiếng):`;
+        keycapGuide.style.display = 'none';
+        setRobot('happy', `Gõ thật chính xác cụm "${q.wordObj.word}" bằng kiểu ${q.mode.toUpperCase()} để ghép tấm ván cầu nhé!`);
+      } else if (st === 5) {
+        document.getElementById('stageCounterPill').textContent = `Ổ khóa ${session.currentIndex + 1} / 24`;
+        targetDisplay.className = 'target-display';
+        targetDisplay.textContent = q.item.display;
+        promptText.textContent = `${q.mode.toUpperCase()} – Hãy gõ ${q.item.askName}:`;
+        keycapGuide.style.display = 'none';
+        setRobot('happy', `Chú ý màu sắc! Câu này yêu cầu kiểu gõ ${q.mode.toUpperCase()} đấy nhé!`);
+      } else if (st === 'review') {
+        const rem = Object.values(session.reviewTargets).filter(t => t.done < t.need).length;
+        document.getElementById('stageCounterPill').textContent = `Còn ${rem} quy tắc cần thuộc`;
+        targetDisplay.className = 'target-display';
+        targetDisplay.textContent = q.item.display;
+        promptText.textContent = `${q.mode.toUpperCase()} – Hãy gõ ${q.item.askName}:`;
+        keycapGuide.style.display = 'none';
+        setRobot('happy', 'Ôn tập thông minh: Tự nhớ lại quy tắc không cần gợi ý để đánh dấu đã thuộc nhé!');
+      }
+
+      updateVisualTracker();
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function setRobot(mood, text) {
+      document.getElementById('robotAvatar').innerHTML = getRobotSVG(mood);
+      document.getElementById('robotSpeech').textContent = text;
+    }
+
+    /* ==========================================================================
+       9. XỬ LÝ NHẬP PHÍM, CHẤM ĐIỂM & CHUYỂN CÂU
+       ========================================================================== */
+    const answerInputEl = document.getElementById('answerInput');
+
+    answerInputEl.addEventListener('input', function () {
+      const imeAlert = document.getElementById('imeAlert');
+      if (hasVietnameseChars(this.value)) {
+        imeAlert.classList.add('show');
+      } else {
+        imeAlert.classList.remove('show');
+      }
+    });
+
+    answerInputEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitAnswer();
+      }
+    });
+
+    function submitAnswer() {
+      if (session.locked || !session.currentItem) return;
+
+      const input = document.getElementById('answerInput');
+      const rawVal = input.value;
+      const feedback = document.getElementById('feedbackBox');
+
+      if (!rawVal.trim()) {
+        feedback.className = 'feedback-box warn';
+        feedback.textContent = '💡 Em hãy gõ đáp án bằng bàn phím trước khi kiểm tra nhé!';
+        input.focus();
+        return;
+      }
+
+      if (hasVietnameseChars(rawVal)) {
+        document.getElementById('imeAlert').classList.add('show');
+        input.className = 'game-input input-err';
+        feedback.className = 'feedback-box err';
+        feedback.innerHTML = '⚠️ Bộ gõ tiếng Việt đang bật! Hãy chuyển sang chữ <strong>E</strong> rồi xóa đi gõ lại.';
+        input.focus();
+        return;
+      }
+
+      const q = session.currentItem;
+      const isCorrect = normalizeAnswer(rawVal) === normalizeAnswer(q.expected);
+      const st = session.activeStage;
+
+      // Khóa tạm thời chống nhấn Enter liên tục cộng điểm 2 lần
+      session.locked = true;
+
+      if (st === 1) handleAnswerC1(q, isCorrect);
+      else if (st === 2 || st === 3) handleAnswerC2C3(q, isCorrect);
+      else if (st === 4) handleAnswerC4(q, isCorrect);
+      else if (st === 5) handleAnswerC5(q, isCorrect);
+      else if (st === 'review') handleAnswerReview(q, isCorrect);
+    }
+
+    /* --- CHẤM ĐIỂM THỬ THÁCH 1 --- */
+    function handleAnswerC1(q, isCorrect) {
+      const input = document.getElementById('answerInput');
+      const feedback = document.getElementById('feedbackBox');
+
+      if (isCorrect) {
+        input.className = 'game-input input-ok';
+        let pts = 0;
+        if (!gameState.c1AwardedIds.includes(q.keyId)) {
+          gameState.c1AwardedIds.push(q.keyId);
+          pts = 5;
+          gameState.scores.c1 = Math.min(120, gameState.scores.c1 + 5);
+          session.stageScore = gameState.scores.c1;
+        }
+        recordRuleResult(q.mode, q.item.id, true, false, !session.mustPracticeCurrent);
+        saveState();
+
+        feedback.className = 'feedback-box ok';
+        feedback.innerHTML = `✅ <strong>Bé giỏi quá!</strong> ${pts > 0 ? '(+5 điểm)' : '(Đã ghi nhớ)'}`;
+        setRobot('cheer', 'Bé giỏi quá! Ngôi sao phép thuật đang bay vào kho báu kìa!');
+        triggerStarEffect(pts);
+
+        setTimeout(() => {
+          session.currentIndex++;
+          if (session.currentIndex >= session.queue.length) {
+            finishChallenge1();
+          } else {
+            renderCurrentQuestion();
+          }
+        }, 850);
+      } else {
+        input.className = 'game-input input-err';
+        session.mustPracticeCurrent = true;
+        recordRuleResult(q.mode, q.item.id, false, false, true);
+        feedback.className = 'feedback-box err';
+        feedback.innerHTML = `❌ Chưa đúng rồi, em thử lại nhé! Cách gõ <strong>${q.item.askName} (${q.mode.toUpperCase()})</strong> là: <code>${q.expected}</code>`;
+        setRobot('encourage', 'Không sao đâu! Em xem lại phím mẫu ở trên rồi tự gõ lại nhé!');
+        setTimeout(() => {
+          session.locked = false;
+          input.value = '';
+          input.className = 'game-input';
+          input.focus();
+        }, 550);
+      }
+    }
+
+    function finishChallenge1() {
+      gameState.completed.c1 = true;
+      saveState();
+      launchConfetti(2600);
+      showStageDoneModal(
+        '📚',
+        'HOÀN THÀNH THƯ VIỆN PHÉP THUẬT!',
+        `Xuất sắc! Em đã học và thực hành đủ toàn bộ <strong>24 quy tắc Telex & VNI</strong>.<br>Điểm đạt được: <strong style="color:#d97706;">${gameState.scores.c1} / 120 điểm</strong>.<br>🌲 <strong>Rừng thần bí Telex</strong> đã được mở khóa!`,
+        [
+          { text: '🏠 Về bản đồ', cls: 'btn-light', fn: () => { closeModal('modal-stage-done'); goHome(); } },
+          { text: '🌲 Vào Rừng thần bí Telex', cls: 'btn-green', fn: () => { closeModal('modal-stage-done'); launchStage(2); } }
+        ]
+      );
+    }
+
+    /* --- CHẤM ĐIỂM THỬ THÁCH 2 & 3 --- */
+    function handleAnswerC2C3(q, isCorrect) {
+      const input = document.getElementById('answerInput');
+      const feedback = document.getElementById('feedbackBox');
+      const guide = document.getElementById('keycapGuide');
+      const isC2 = session.activeStage === 2;
+
+      if (session.mustPracticeCurrent) {
+        // Học sinh đang gõ lại theo gợi ý sau khi trả lời sai
+        if (isCorrect) {
+          input.className = 'game-input input-ok';
+          feedback.className = 'feedback-box ok';
+          feedback.innerHTML = '👍 Tốt lắm! Câu này sẽ quay lại ở cuối vòng để em tự nhớ và lấy điểm nhé!';
+          setRobot('happy', 'Em nhớ kỹ nhé, lát nữa câu này sẽ quay lại để thử trí nhớ của em!');
+          setTimeout(() => {
+            // Đưa câu sai về cuối hàng đợi để tự trả lời độc lập sau
+            session.queue.push({ ...q, hadWrong: true });
+            session.currentIndex++;
+            renderCurrentQuestion();
+          }, 950);
+        } else {
+          input.className = 'game-input input-err';
+          feedback.className = 'feedback-box err';
+          feedback.innerHTML = `❌ Em gõ đúng theo phím mẫu nhé: <strong>${q.expected}</strong>`;
+          setTimeout(() => {
+            session.locked = false;
+            input.value = '';
+            input.className = 'game-input';
+            input.focus();
+          }, 500);
+        }
+        return;
+      }
+
+      if (isCorrect) {
+        input.className = 'game-input input-ok';
+        let pts = 0;
+        if (!session.awardedKeys.has(q.keyId)) {
+          session.awardedKeys.add(q.keyId);
+          pts = q.hadWrong ? 5 : 10;
+          session.stageScore = Math.min(120, session.stageScore + pts);
+        }
+        recordRuleResult(q.mode, q.item.id, true, true, !q.hadWrong);
+
+        feedback.className = 'feedback-box ok';
+        feedback.innerHTML = isC2
+          ? `🔑 <strong>Chính xác!</strong> Em nhận được 1 chìa khóa phép thuật (+${pts} điểm)!`
+          : `💎 <strong>Chính xác!</strong> Một viên đá quý đã tỏa sáng (+${pts} điểm)!`;
+        setRobot('cheer', 'Tuyệt vời ông mặt trời! Em nhớ bài giỏi quá!');
+        triggerStarEffect(pts);
+
+        setTimeout(() => {
+          session.currentIndex++;
+          if (session.awardedKeys.size >= 12) {
+            finishChallenge2or3();
+          } else {
+            renderCurrentQuestion();
+          }
+        }, 850);
+      } else {
+        // Trả lời sai: không cộng điểm, hiện hướng dẫn, yêu cầu gõ lại rồi đưa về cuối danh sách
+        input.className = 'game-input input-err';
+        session.mustPracticeCurrent = true;
+        recordRuleResult(q.mode, q.item.id, false, true, !q.hadWrong);
+
+        guide.style.display = 'flex';
+        guide.innerHTML = renderKeycapHTML(q.item, q.mode);
+        feedback.className = 'feedback-box err';
+        feedback.innerHTML = `❌ Chưa đúng rồi! Cách gõ <strong>${q.item.askName} (${q.mode.toUpperCase()})</strong> là <strong>${q.expected}</strong>. Em hãy gõ lại <strong>${q.expected}</strong> để ghi nhớ nhé!`;
+        setRobot('encourage', 'Đừng buồn nhé! Em xem phím mẫu rồi gõ lại, lát nữa sẽ có cơ hội trả lời lại để lấy chìa khóa!');
+
+        setTimeout(() => {
+          session.locked = false;
+          input.value = '';
+          input.className = 'game-input';
+          input.focus();
+        }, 550);
+      }
+    }
+
+    function finishChallenge2or3() {
+      const isC2 = session.activeStage === 2;
+      if (isC2) {
+        gameState.scores.c2 = Math.max(gameState.scores.c2, session.stageScore);
+        gameState.completed.c2 = true;
+      } else {
+        gameState.scores.c3 = Math.max(gameState.scores.c3, session.stageScore);
+        gameState.completed.c3 = true;
+      }
+      saveState();
+      launchConfetti(2800);
+
+      showStageDoneModal(
+        isC2 ? '🔑' : '💎',
+        isC2 ? 'THOÁT KHỎI RỪNG THẦN BÍ TELEX!' : 'THẮP SÁNG HANG ĐỘNG VNI!',
+        isC2
+          ? `Em đã thu thập đủ <strong>12 chiếc chìa khóa Telex</strong>!<br>Điểm vòng này: <strong style="color:#d97706;">${session.stageScore} / 120 điểm</strong>.<br>💎 <strong>Hang động VNI</strong> đã được mở khóa!`
+          : `Em đã thắp sáng đủ <strong>12 viên đá quý VNI</strong>!<br>Điểm vòng này: <strong style="color:#d97706;">${session.stageScore} / 120 điểm</strong>.<br>🌉 <strong>Cây cầu tiếng Việt</strong> đã được mở khóa!`,
+        [
+          { text: '🏠 Về bản đồ', cls: 'btn-light', fn: () => { closeModal('modal-stage-done'); goHome(); } },
+          {
+            text: isC2 ? '💎 Vào Hang động VNI' : '🌉 Tới Cây cầu tiếng Việt',
+            cls: isC2 ? 'btn-purple' : 'btn-primary',
+            fn: () => { closeModal('modal-stage-done'); launchStage(isC2 ? 3 : 4); }
+          }
+        ]
+      );
+    }
+
+    /* --- CHẤM ĐIỂM THỬ THÁCH 4 (CÂY CẦU TIẾNG VIỆT) --- */
+    function handleAnswerC4(q, isCorrect) {
+      const input = document.getElementById('answerInput');
+      const feedback = document.getElementById('feedbackBox');
+      const guide = document.getElementById('keycapGuide');
+
+      if (session.mustPracticeCurrent) {
+        if (isCorrect) {
+          input.className = 'game-input input-ok';
+          feedback.className = 'feedback-box ok';
+          feedback.innerHTML = `👍 Đúng rồi! <code>${q.expected}</code> → <strong>${q.wordObj.word}</strong>. Từ này sẽ quay lại ở cuối chặng để em tự gõ nhé!`;
+          setTimeout(() => {
+            session.queue.push({ ...q, hadWrong: true });
+            session.currentIndex++;
+            renderCurrentQuestion();
+          }, 1050);
+        } else {
+          input.className = 'game-input input-err';
+          feedback.className = 'feedback-box err';
+          feedback.innerHTML = `❌ Em gõ chính xác chuỗi phím: <strong>${q.expected}</strong>`;
+          setTimeout(() => {
+            session.locked = false;
+            input.value = '';
+            input.className = 'game-input';
+            input.focus();
+          }, 500);
+        }
+        return;
+      }
+
+      if (isCorrect) {
+        input.className = 'game-input input-ok';
+        let pts = 0;
+        if (!session.awardedKeys.has(q.keyId)) {
+          session.awardedKeys.add(q.keyId);
+          pts = q.hadWrong ? 5 : 10;
+          session.stageScore = Math.min(200, session.stageScore + pts);
+          session.c4PlanksBuilt++;
+        }
+        gameState.stats.totalCorrect++;
+        if (!q.hadWrong) {
+          gameState.stats.firstTryTotal++;
+          gameState.stats.firstTryCorrect++;
+        }
+        saveState();
+
+        feedback.className = 'feedback-box ok';
+        feedback.innerHTML = `🌉 <strong>Tuyệt vời!</strong> <code>${input.value.trim()}</code> → <strong style="font-size:20px;">${q.wordObj.word}</strong> (+${pts} điểm)`;
+        setRobot('cheer', `Đã ghép thêm một tấm ván chắc chắn cho từ "${q.wordObj.word}"!`);
+        triggerStarEffect(pts);
+
+        setTimeout(() => {
+          session.currentIndex++;
+          if (session.currentIndex >= session.queue.length) {
+            if (session.c4Stage === 1) {
+              // Chuyển sang Chặng 2: VNI
+              session.c4Stage = 2;
+              session.queue = session.c4VniQueue;
+              session.currentIndex = 0;
+              showStageDoneModal(
+                '🌉',
+                'XONG CHẶNG 1 – TELEX!',
+                'Em đã ghép xong 10 tấm ván đầu tiên bằng kiểu gõ <strong>TELEX</strong>!<br>Bây giờ chúng ta chuyển sang <strong>Chặng 2: 10 từ kiểu gõ VNI</strong> để hoàn thành cây cầu nhé!',
+                [{ text: '🟣 Tiếp tục Chặng 2 (VNI)', cls: 'btn-purple', fn: () => { closeModal('modal-stage-done'); renderCurrentQuestion(); } }]
+              );
+            } else {
+              finishChallenge4();
+            }
+          } else {
+            renderCurrentQuestion();
+          }
+        }, 1050);
+      } else {
+        input.className = 'game-input input-err';
+        session.mustPracticeCurrent = true;
+        gameState.stats.totalWrong++;
+        if (!q.hadWrong) gameState.stats.firstTryTotal++;
+        saveState();
+
+        guide.style.display = 'flex';
+        guide.innerHTML = `<div class="keycap-row">Cách gõ đúng (${q.mode.toUpperCase()}): <span class="keycap ${q.mode === 'telex' ? 'telex-key' : 'vni-key'}" style="padding:0 14px; font-size:18px;">${q.expected}</span> → <strong>${q.wordObj.word}</strong></div>`;
+        feedback.className = 'feedback-box err';
+        feedback.innerHTML = `❌ Chưa đúng rồi! Em hãy gõ lại <strong>${q.expected}</strong> để ghi nhớ nhé!`;
+        setRobot('encourage', 'Chú ý gõ đúng từng chữ đặc biệt và dấu thanh ở cuối mỗi tiếng em nhé!');
+
+        setTimeout(() => {
+          session.locked = false;
+          input.value = '';
+          input.className = 'game-input';
+          input.focus();
+        }, 550);
+      }
+    }
+
+    function finishChallenge4() {
+      gameState.scores.c4 = Math.max(gameState.scores.c4, session.stageScore);
+      gameState.completed.c4 = true;
+      saveState();
+      launchConfetti(3000);
+
+      showStageDoneModal(
+        '🌉',
+        'VƯỢT QUA CÂY CẦU TIẾNG VIỆT!',
+        `Chúc mừng! Em đã xây xong cây cầu <strong>20 tấm ván</strong> giúp RoboPhím qua sông!<br>Điểm vòng này: <strong style="color:#d97706;">${session.stageScore} / 200 điểm</strong>.<br>🏰 <strong>Lâu đài bàn phím</strong> – thử thách cuối cùng đã mở cửa!`,
+        [
+          { text: '🏠 Về bản đồ', cls: 'btn-light', fn: () => { closeModal('modal-stage-done'); goHome(); } },
+          { text: '🏰 Tiến vào Lâu đài bàn phím', cls: 'btn-gold', fn: () => { closeModal('modal-stage-done'); launchStage(5); } }
+        ]
+      );
+    }
+
+    /* --- CHẤM ĐIỂM THỬ THÁCH 5 (LÂU ĐÀI BÀN PHÍM - 24 Ổ KHÓA) --- */
+    function handleAnswerC5(q, isCorrect) {
+      const input = document.getElementById('answerInput');
+      const feedback = document.getElementById('feedbackBox');
+
+      session.c5Results.push({
+        mode: q.mode,
+        item: q.item,
+        expected: q.expected,
+        typed: input.value.trim(),
+        correct: isCorrect
+      });
+
+      recordRuleResult(q.mode, q.item.id, isCorrect, true, true);
+
+      if (isCorrect) {
+        session.stageScore += 10;
+        input.className = 'game-input input-ok';
+        feedback.className = 'feedback-box ok';
+        feedback.innerHTML = '🔓 <strong>Chính xác!</strong> Ổ khóa phép thuật đã mở (+10 điểm)!';
+        setRobot('cheer', 'Chuẩn không cần chỉnh! Tiếp tục mở khóa tiếp theo nào!');
+        triggerStarEffect(10);
+      } else {
+        input.className = 'game-input input-err';
+        feedback.className = 'feedback-box err';
+        feedback.innerHTML = `❌ Chưa đúng! Hệ thống đã ghi lại quy tắc này để em ôn kỹ sau vòng thi.`;
+        setRobot('encourage', 'Không sao đâu, bình tĩnh tập trung cho ổ khóa tiếp theo nhé!');
+      }
+
+      setTimeout(() => {
+        session.currentIndex++;
+        if (session.currentIndex >= session.queue.length) {
+          finishChallenge5();
+        } else {
+          renderCurrentQuestion();
+        }
+      }, 850);
+    }
+
+    function finishChallenge5() {
+      const correctCount = session.c5Results.filter(r => r.correct).length;
+      const wrongList = session.c5Results.filter(r => !r.correct);
+      const wrongHtml = wrongList.length > 0
+        ? `<div style="margin-top:10px; text-align:left; background:#fef2f2; border:2px solid #fca5a5; border-radius:14px; padding:10px 14px;">
+            <strong style="color:#991b1b;">📌 Các quy tắc còn nhầm lẫn (${wrongList.length}):</strong>
+            <div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px;">
+              ${wrongList.map(w => `<span class="chip weak">${w.mode.toUpperCase()}: ${w.item.display} (đúng: ${w.expected})</span>`).join('')}
+            </div>
+          </div>`
+        : '';
+
+      if (correctCount === 24) {
+        gameState.scores.c5 = 240;
+        gameState.completed.c5 = true;
+        gameState.castlePendingReview = [];
+        saveState();
+        launchConfetti(4200);
+        showStageDoneModal(
+          '👑',
+          'XUẤT SẮC TUYỆT ĐỐI 24/24!',
+          `Chúc mừng em đã mở toàn bộ <strong>24/24 ổ khóa</strong> của Lâu đài bàn phím!<br>Điểm vòng này: <strong style="color:#d97706;">240 / 240 điểm</strong>!`,
+          [{ text: '🏆 Xem Phiếu Kết Quả & Nhận Cúp', cls: 'btn-gold btn-lg', fn: () => { closeModal('modal-stage-done'); showResultScreen(); } }]
+        );
+      } else if (correctCount >= 22) {
+        // Đạt 22 hoặc 23/24: Lưu điểm, yêu cầu ôn đúng các câu sai trước khi công nhận hoàn thành
+        gameState.scores.c5 = Math.max(gameState.scores.c5, session.stageScore);
+        gameState.castlePendingReview = wrongList.map(w => ({ mode: w.mode, item: w.item }));
+        saveState();
+
+        showStageDoneModal(
+          '🏰',
+          `ĐẠT ${correctCount}/24 Ổ KHÓA – GẦN HOÀN THÀNH!`,
+          `Em làm rất tốt (${correctCount}/24 câu đúng – <strong>${session.stageScore} điểm</strong>)!<br>Để chính thức nhận Cúp Vàng, em hãy ôn và trả lời đúng chắc chắn <strong>${wrongList.length} quy tắc còn nhầm</strong> ngay sau đây nhé!${wrongHtml}`,
+          [{
+            text: '🧠 Ôn lại quy tắc còn nhầm ngay',
+            cls: 'btn-purple btn-lg',
+            fn: () => {
+              closeModal('modal-stage-done');
+              startSmartReview('c5_finish', wrongList.map(w => ({ mode: w.mode, item: w.item })));
+            }
+          }]
+        );
+      } else {
+        // Dưới 22/24: Chưa công nhận hoàn thành, ôn tập thông minh rồi thi lại với thứ tự mới
+        gameState.scores.c5 = Math.max(gameState.scores.c5, session.stageScore);
+        saveState();
+
+        showStageDoneModal(
+          '🧠',
+          `ĐẠT ${correctCount}/24 CÂU – CẦN ÔN TẬP THÊM!`,
+          `Em cần đạt từ <strong>22/24 câu đúng</strong> trở lên để chinh phục Lâu đài bàn phím.<br>Đừng lo! Hãy vào <strong>Chế độ Ôn tập thông minh</strong> luyện kỹ các quy tắc nhầm lẫn rồi thử sức lại với đề mới nhé!${wrongHtml}`,
+          [
+            {
+              text: '🧠 Vào Ôn tập thông minh',
+              cls: 'btn-purple btn-lg',
+              fn: () => {
+                closeModal('modal-stage-done');
+                startSmartReview('c5_retake', wrongList.map(w => ({ mode: w.mode, item: w.item })));
+              }
+            },
+            { text: '🏠 Về trang chủ', cls: 'btn-light', fn: () => { closeModal('modal-stage-done'); goHome(); } }
+          ]
+        );
+      }
+    }
+
+    /* --- CHẤM ĐIỂM ÔN TẬP THÔNG MINH --- */
+    function handleAnswerReview(q, isCorrect) {
+      const input = document.getElementById('answerInput');
+      const feedback = document.getElementById('feedbackBox');
+      const guide = document.getElementById('keycapGuide');
+      const targetKey = `${q.mode}_${q.item.id}`;
+
+      if (session.mustPracticeCurrent) {
+        if (isCorrect) {
+          input.className = 'game-input input-ok';
+          feedback.className = 'feedback-box ok';
+          feedback.textContent = '👍 Tốt lắm! Em nhớ kỹ nhé, lát nữa câu này sẽ xuất hiện lại không có gợi ý!';
+          setTimeout(() => advanceSmartReview(), 900);
+        } else {
+          input.className = 'game-input input-err';
+          feedback.className = 'feedback-box err';
+          feedback.innerHTML = `❌ Hãy gõ đúng theo mẫu: <strong>${q.expected}</strong>`;
+          setTimeout(() => {
+            session.locked = false;
+            input.value = '';
+            input.className = 'game-input';
+            input.focus();
+          }, 450);
+        }
+        return;
+      }
+
+      if (isCorrect) {
+        input.className = 'game-input input-ok';
+        if (!q.isSpacer && session.reviewTargets[targetKey]) {
+          session.reviewTargets[targetKey].done++;
+          recordRuleResult(q.mode, q.item.id, true, true, null);
+        }
+        feedback.className = 'feedback-box ok';
+        feedback.innerHTML = q.isSpacer
+          ? '✅ Giỏi lắm! Tiếp tục ôn tập nhé!'
+          : `✅ <strong>Chính xác!</strong> Tiến độ ghi nhớ: <strong>${session.reviewTargets[targetKey].done} / ${session.reviewTargets[targetKey].need} lần độc lập</strong>!`;
+        setRobot('cheer', 'Em đang tiến bộ rất nhanh đấy!');
+        setTimeout(() => advanceSmartReview(), 850);
+      } else {
+        input.className = 'game-input input-err';
+        session.mustPracticeCurrent = true;
+        if (!q.isSpacer && session.reviewTargets[targetKey]) {
+          session.reviewTargets[targetKey].done = 0; // Phải đúng lại 2 lần độc lập
+          recordRuleResult(q.mode, q.item.id, false, true, null);
+        }
+        guide.style.display = 'flex';
+        guide.innerHTML = renderKeycapHTML(q.item, q.mode);
+        feedback.className = 'feedback-box err';
+        feedback.innerHTML = `❌ Chưa đúng rồi! Đáp án là <strong>${q.expected}</strong>. Em hãy gõ lại <strong>${q.expected}</strong> rồi lát nữa thử nhớ lại nhé!`;
+        setRobot('encourage', 'Chậm mà chắc nhé! Em gõ lại theo phím mẫu để não bộ ghi nhớ.');
+        setTimeout(() => {
+          session.locked = false;
+          input.value = '';
+          input.className = 'game-input';
+          input.focus();
+        }, 500);
+      }
+    }
+
+    function advanceSmartReview() {
+      session.currentIndex++;
+      const remaining = Object.values(session.reviewTargets).filter(t => t.done < t.need);
+      if (remaining.length === 0) {
+        finishSmartReview();
+        return;
+      }
+      if (session.currentIndex >= session.queue.length) {
+        buildSmartReviewQueue();
+      }
+      renderCurrentQuestion();
+    }
+
+    function finishSmartReview() {
+      launchConfetti(2800);
+      if (session.reviewReturnTo === 'c5_finish') {
+        gameState.completed.c5 = true;
+        gameState.castlePendingReview = [];
+        saveState();
+        showStageDoneModal(
+          '🏆',
+          'ĐÃ THUỘC TOÀN BỘ QUY TẮC!',
+          'Tuyệt vời! Em đã trả lời đúng độc lập toàn bộ những quy tắc còn nhầm và chính thức <strong>CHINH PHỤC VƯƠNG QUỐC BÀN PHÍM</strong>!',
+          [{ text: '🏆 Nhận Cúp & Xem Kết Quả', cls: 'btn-gold btn-lg', fn: () => { closeModal('modal-stage-done'); showResultScreen(); } }]
+        );
+      } else if (session.reviewReturnTo === 'c5_retake') {
+        showStageDoneModal(
+          '⚔️',
+          'ÔN TẬP THÀNH CÔNG!',
+          'Em đã ghi nhớ rất vững các quy tắc vừa sai! Bây giờ hãy quay lại <strong>Lâu đài bàn phím</strong> với thứ tự câu hỏi mới để chinh phục nhé!',
+          [{ text: '🏰 Thi lại Lâu đài bàn phím', cls: 'btn-gold btn-lg', fn: () => { closeModal('modal-stage-done'); launchStage(5); } }]
+        );
+      } else {
+        showStageDoneModal(
+          '🌟',
+          'HOÀN THÀNH ÔN TẬP THÔNG MINH!',
+          'Chúc mừng em đã ghi nhớ chắc chắn tất cả các quy tắc vừa ôn tập!',
+          [
+            { text: '🏠 Về trang chủ', cls: 'btn-primary', fn: () => { closeModal('modal-stage-done'); goHome(); } },
+            { text: '🏅 Xem Phiếu kết quả', cls: 'btn-gold', fn: () => { closeModal('modal-stage-done'); showResultScreen(); } }
+          ]
+        );
+      }
+    }
+
+    function showStageDoneModal(icon, title, htmlBody, buttons) {
+      document.getElementById('modalDoneIcon').textContent = icon;
+      document.getElementById('modalDoneTitle').textContent = title;
+      document.getElementById('modalDoneBody').innerHTML = htmlBody;
+      const act = document.getElementById('modalDoneActions');
+      act.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = `btn ${b.cls}`;
+        btn.textContent = b.text;
+        btn.onclick = b.fn;
+        act.appendChild(btn);
+      });
+      openModal('modal-stage-done');
+    }
+
+    /* ==========================================================================
+       10. MÀN HÌNH KẾT QUẢ & ĐÁNH GIÁ MỨC ĐỘ GHI NHỚ
+       ========================================================================== */
+    function showResultScreen() {
+      const totalScore = getTotalScore();
+      const doneCount = getCompletedCount();
+      const allDone = doneCount === 5;
+
+      const banner = document.getElementById('resultBanner');
+      const headline = document.getElementById('resultHeadline');
+      const rankBadge = document.getElementById('resRankBadge');
+
+      document.getElementById('resultTrophySvg').innerHTML = getTrophySVG(allDone);
+      document.getElementById('resStudentName').textContent = gameState.studentName || 'Bạn nhỏ';
+      document.getElementById('resTotalScore').textContent = `${totalScore} / 800`;
+      document.getElementById('resChallengesDone').textContent = `${doneCount} / 5`;
+      document.getElementById('resCorrectWrong').textContent = `${gameState.stats.totalCorrect} đúng / ${gameState.stats.totalWrong} sai`;
+
+      const firstRate = gameState.stats.firstTryTotal > 0
+        ? Math.round((gameState.stats.firstTryCorrect / gameState.stats.firstTryTotal) * 100)
+        : 0;
+      document.getElementById('resFirstTryRate').textContent = `${firstRate}%`;
+
+      if (allDone) {
+        banner.className = 'result-banner';
+        headline.textContent = 'CHÚC MỪNG! EM ĐÃ CHINH PHỤC VƯƠNG QUỐC BÀN PHÍM!';
+        rankBadge.textContent = getRankTitle(totalScore);
+        launchConfetti(4200);
+      } else {
+        banner.className = 'result-banner incomplete';
+        headline.textContent = 'CỐ LÊN NHÉ! HÀNH TRÌNH VẪN ĐANG CHỜ EM CHINH PHỤC!';
+        rankBadge.textContent = `Tiến độ: ${doneCount}/5 thử thách`;
+      }
+
+      // Đánh giá Telex & VNI riêng biệt
+      renderMasteryPanel('telex', 'resTelexPct', 'resTelexBar', 'resTelexOk', 'resTelexWeak');
+      renderMasteryPanel('vni', 'resVniPct', 'resVniBar', 'resVniOk', 'resVniWeak');
+
+      const weak = getWeakRules();
+      const btnRev = document.getElementById('btnResultReview');
+      if (weak.length > 0) {
+        btnRev.style.display = 'inline-flex';
+        btnRev.textContent = allDone ? `🧠 Ôn tập câu sai (${weak.length})` : `🧠 Luyện lại kiến thức chưa thuộc (${weak.length})`;
+      } else if (!allDone) {
+        btnRev.style.display = 'inline-flex';
+        btnRev.textContent = '🚀 Tiếp tục thử thách chưa xong';
+        btnRev.onclick = () => handleContinueJourney();
+      } else {
+        btnRev.style.display = 'none';
+      }
+      if (weak.length > 0) {
+        btnRev.onclick = () => startSmartReview('result');
+      }
+
+      switchScreen('screen-result');
+    }
+
+    function renderMasteryPanel(mode, pctId, barId, okId, weakId) {
+      const okChips = [];
+      const weakChips = [];
+
+      KNOWLEDGE_BASE.forEach(item => {
+        const rec = gameState.mastery[mode][item.id];
+        const keyStr = mode === 'telex' ? item.telex : item.vni;
+        if (rec.mastered) {
+          okChips.push(`<span class="chip ok">${item.display} (${keyStr})</span>`);
+        } else if (rec.hadMistake) {
+          weakChips.push(`<span class="chip weak">${item.display} (${keyStr})</span>`);
+        } else {
+          weakChips.push(`<span class="chip neutral">${item.display} (chưa kiểm tra)</span>`);
+        }
+      });
+
+      const pct = Math.round((okChips.length / KNOWLEDGE_BASE.length) * 100);
+      document.getElementById(pctId).textContent = `${pct}% (${okChips.length}/12)`;
+      document.getElementById(barId).style.width = `${pct}%`;
+      document.getElementById(okId).innerHTML = okChips.length
+        ? okChips.join('')
+        : '<span style="font-size:13px; color:#64748b;">Chưa có quy tắc nào được đánh dấu thuộc.</span>';
+      document.getElementById(weakId).innerHTML = weakChips.length
+        ? weakChips.join('')
+        : '<span class="chip ok">🎉 Đã ghi nhớ toàn bộ 12/12 quy tắc!</span>';
+    }
+
+    /* ==========================================================================
+       11. KHỞI CHẠY ỨNG DỤNG
+       ========================================================================== */
+    window.onload = function () {
+      renderHomeMap();
+    };
+  </script>
+</body>
+</html>
